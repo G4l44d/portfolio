@@ -94,7 +94,7 @@ html[lang=fr] .langsw .f-en{display:none}html[lang=fr] .langsw .f-fr{display:blo
 .topnav .langsw{display:none}
 .toc-open{top:16px;right:16px;transform:none;width:48px;height:48px;padding:0;border:1px solid #ebebeb;border-radius:24px;box-shadow:0 4px 8px rgba(192,192,196,.35)}
 :root{--tw:min(300px,calc(100vw - 32px))}
-.langsw-toc{position:fixed;z-index:41;top:20px;right:16px;box-sizing:border-box;height:40px;align-items:center;justify-content:center;gap:6px;margin:0;padding:0 16px 0 12px;border:1px solid #e9ebee;border-radius:20px;background:#fff;box-shadow:0 4px 8px rgba(192,192,196,.35)}
+.langsw-toc{position:fixed;z-index:41;top:20px;right:16px;box-sizing:border-box;height:40px;min-width:72px;align-items:center;justify-content:center;gap:6px;margin:0;padding:0 12px;border:1px solid #e9ebee;border-radius:20px;background:#fff;box-shadow:0 4px 8px rgba(192,192,196,.35)}
 .langsw-toc svg{width:18px;height:18px;flex:none;display:block}
 .langsw-toc .lg{display:none;font:600 13px/1 var(--sans);letter-spacing:.04em}
 html[lang=fr] .langsw-toc .lg-fr,html[lang=en] .langsw-toc .lg-en{display:block}
@@ -127,6 +127,19 @@ html[lang=fr] .langsw-toc .lg-fr,html[lang=en] .langsw-toc .lg-en{display:block}
 @media (prefers-reduced-motion:reduce){.toc-head button.x svg{transform:none!important;opacity:1!important;transition:none!important}.toc>*{transform:none!important}.toc{clip-path:none!important;opacity:0;transition:opacity .2s ease,visibility 0s linear .2s!important}.toc.open{opacity:1;transition:opacity .2s ease,visibility 0s!important}.toc>*{opacity:1!important;transition:none!important}.langsw-toc,.toc-open{transition-duration:.15s!important;transition-delay:0s!important}}
 @media (min-width:901px){.toc-open{top:42px}.langsw-toc{top:46px}.toc{top:94px;max-height:calc(100dvh - 110px)}}
 @media (min-width:1101px){:root{--tw:248px}.toc{width:248px}}
+/* Mobile (<=900) : burger en bas a droite, dans la zone du pouce. Le panneau s'ouvre vers le haut, le burger devient croix sur place, le selecteur de langue est a sa gauche */
+@media (max-width:900px){
+.toc-open{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));opacity:1!important;visibility:visible!important}
+.toc-open svg *{transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.4,0,.2,1),opacity .15s ease}
+.toc-open.is-open .b1{transform:translateY(6px) rotate(45deg)}
+.toc-open.is-open .b3{transform:translateY(-6px) rotate(-45deg)}
+.toc-open.is-open .b2{opacity:0;transform:scaleX(.2)}
+.toc{top:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 112px - env(safe-area-inset-bottom,0px));clip-path:inset(calc(100% + 8px) 0 -56px calc(100% - 48px) round 24px)}
+.toc-head button.x{display:none}
+.langsw-toc{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:72px;transform:translate3d(12px,0,0) scale(.92);transform-origin:right center}
+body{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+}
+@supports (transition-timing-function:linear(0,1)){@media (max-width:900px){.toc-open svg *{transition:transform .6s linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51.4%,0.974 53.8%,0.975 55.1%,0.986 61.1%,0.997 65.7%,1.003 69.9%,1.005 74.7%,1.002 84.6%,1),opacity .15s ease}}}
 /* Effet verre depouille façon menu Apple (Liquid Glass) : fond translucide, flou, reflet */
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
 .toc{background:linear-gradient(160deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.44) 100%);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),inset 0 1px 0 #fff,0 0 0 .5px rgba(0,0,0,.07),0 4px 8px rgba(192,192,196,.35)}
@@ -268,7 +281,7 @@ section.block{padding-top:var(--sp)}
   <button class="langsw" id="langSw" type="button" aria-label="Changer de langue / Switch language"><img class="f-en" src="assets/flag-en.svg" width="30" height="24" alt=""><img class="f-fr" src="assets/flag-fr.svg" width="30" height="24" alt=""></button>
 </nav>
 
-<button class="toc-open show" id="tocOpen" aria-label="Ouvrir le sommaire"><svg viewBox="0 0 22 16" fill="none"><path d="M2 2h18M2 8h18M2 14h18"/></svg></button>
+<button class="toc-open show" id="tocOpen" aria-label="Ouvrir le sommaire"><svg viewBox="0 0 22 16" fill="none"><path class="b1" d="M2 2h18"/><path class="b2" d="M2 8h18"/><path class="b3" d="M2 14h18"/></svg></button>
 <aside class="toc" id="toc" aria-label="Sommaire">
   <div class="toc-head">
     <button class="x" id="tocClose" aria-label="Fermer le sommaire"><svg viewBox="3 3 16 16" fill="none" aria-hidden="true"><path d="M4 4l14 14M18 4L4 18"/></svg></button>
@@ -599,10 +612,10 @@ section.block{padding-top:var(--sp)}
 <script>
 (function(){
   var toc=document.getElementById('toc'),open=document.getElementById('tocOpen'),close=document.getElementById('tocClose');
-  function setToc(v){toc.classList.toggle('open',v);open.classList.toggle('show',!v)}
+  function setToc(v){toc.classList.toggle('open',v);open.classList.toggle('show',!v);open.classList.toggle('is-open',v);open.setAttribute('aria-label',v?'Fermer le sommaire':'Ouvrir le sommaire')}
   var manual=false,fits=function(){return window.innerWidth>=2036};
   close.addEventListener('click',function(){manual=true;setToc(false)});
-  open.addEventListener('click',function(){manual=true;setToc(true)});
+  open.addEventListener('click',function(){manual=true;setToc(!toc.classList.contains('open'))});
   setToc(fits());
   requestAnimationFrame(function(){requestAnimationFrame(function(){toc.classList.add('ready')})});
   window.addEventListener('resize',function(){if(!manual)setToc(fits())});
