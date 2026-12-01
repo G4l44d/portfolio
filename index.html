@@ -127,6 +127,11 @@ html[lang=fr] .langsw-toc .lg-fr,html[lang=en] .langsw-toc .lg-en{display:block}
 @media (prefers-reduced-motion:reduce){.toc-head button.x svg{transform:none!important;opacity:1!important;transition:none!important}.toc>*{transform:none!important}.toc{clip-path:none!important;opacity:0;transition:opacity .2s ease,visibility 0s linear .2s!important}.toc.open{opacity:1;transition:opacity .2s ease,visibility 0s!important}.toc>*{opacity:1!important;transition:none!important}.langsw-toc,.toc-open{transition-duration:.15s!important;transition-delay:0s!important}}
 @media (min-width:901px){.toc-open{top:42px}.langsw-toc{top:46px}.toc{top:94px;max-height:calc(100dvh - 110px)}}
 @media (min-width:1101px){:root{--tw:248px}.toc{width:248px}}
+.langsw-in{display:none;position:absolute;right:16px;bottom:20px;height:32px;min-width:64px;justify-content:center;box-sizing:border-box;align-items:center;gap:6px;margin:0;padding:0 12px;border:0;border-radius:16px;background:rgba(120,120,128,.12);color:var(--navy);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.langsw-in svg{width:16px;height:16px;flex:none;display:block}
+.langsw-in .lg{display:none;font:600 13px/1 var(--sans);letter-spacing:.04em}
+html[lang=fr] .langsw-in .lg-fr,html[lang=en] .langsw-in .lg-en{display:block}
+.toc>.langsw-in{--d:.55s}
 /* Mobile (<=900) : burger en bas a droite, dans la zone du pouce. Le panneau s'ouvre vers le haut, le burger devient croix sur place, le selecteur de langue est a sa gauche */
 @media (max-width:900px){
 .toc-open{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));opacity:1!important;visibility:visible!important}
@@ -138,12 +143,16 @@ html[lang=fr] .langsw-toc .lg-fr,html[lang=en] .langsw-toc .lg-en{display:block}
 .toc-head button.x{display:none}
 .langsw-toc{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:72px;transform:translate3d(12px,0,0) scale(.92);transform-origin:right center}
 body{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+.langsw-toc{display:none!important}
+.langsw-in{display:inline-flex}
 }
+
 @supports (transition-timing-function:linear(0,1)){@media (max-width:900px){.toc-open svg *{transition:transform .6s linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51.4%,0.974 53.8%,0.975 55.1%,0.986 61.1%,0.997 65.7%,1.003 69.9%,1.005 74.7%,1.002 84.6%,1),opacity .15s ease}}}
 /* Effet verre depouille façon menu Apple (Liquid Glass) : fond translucide, flou, reflet */
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
 .toc{background:linear-gradient(160deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.44) 100%);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),inset 0 1px 0 #fff,0 0 0 .5px rgba(0,0,0,.07),0 4px 8px rgba(192,192,196,.35)}
 .toc-open,.langsw-toc{background:linear-gradient(160deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,.28) 100%);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);border-color:rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(0,0,0,.07),0 4px 8px rgba(192,192,196,.35)}
+.toc-open{border:0;background:linear-gradient(160deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.34) 100%);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3),inset 0 .5px 0 rgba(255,255,255,.75),0 2px 10px rgba(0,0,0,.14)}
 .langsw-toc{background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
 }
 
@@ -304,6 +313,7 @@ section.block{padding-top:var(--sp)}
     <a href="#dd-03">03. Intelligence artificielle</a>
   </div>
   <a class="top last" href="#contact">Contact</a>
+  <button class="langsw-in" id="langSw3" type="button" aria-label="Changer de langue / Switch language"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16"/><ellipse cx="10" cy="10" rx="3.6" ry="8"/></svg><span class="lg lg-fr">FR</span><span class="lg lg-en">EN</span></button>
 </aside>
 <button class="langsw-toc" id="langSw2" type="button" aria-label="Changer de langue / Switch language"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16"/><ellipse cx="10" cy="10" rx="3.6" ry="8"/></svg><span class="lg lg-fr">FR</span><span class="lg lg-en">EN</span></button>
 
@@ -770,6 +780,7 @@ section.block{padding-top:var(--sp)}
     var sw2=document.getElementById('langSw2'),lb=en?'Switch language (currently English)':'Changer de langue (actuellement français)';
     if(sw)sw.setAttribute('aria-label',lb);
     if(sw2)sw2.setAttribute('aria-label',lb);
+    var sw3=document.getElementById('langSw3');if(sw3)sw3.setAttribute('aria-label',lb);
     try{localStorage.setItem('lang',lang);}catch(_){}
     if(window.__typo)window.__typo.fix();
   }
@@ -777,7 +788,7 @@ section.block{padding-top:var(--sp)}
   try{saved=localStorage.getItem('lang');}catch(_){}
   var start=q||saved||'fr';
   if(start==='en')apply('en');
-  ['langSw','langSw2'].forEach(function(id){
+  ['langSw','langSw2','langSw3'].forEach(function(id){
     document.getElementById(id).addEventListener('click',function(){
       apply(document.documentElement.lang==='en'?'fr':'en');
     });
