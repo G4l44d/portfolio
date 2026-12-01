@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Johann Molimard | Lead Product Designer | Galaad</title>
+<meta name="description" content="Book de Johann Molimard, Lead Product Designer. Design produit et systèmes complexes : Knowledge Ecosystem, Chaintrust, DataDome.">
+<meta property="og:title" content="Johann Molimard | Lead Product Designer">
+<meta property="og:description" content="Design produit et systèmes complexes. Book et études de cas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fr.galaad.design/">
+<meta property="og:image" content="https://fr.galaad.design/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="canonical" href="https://fr.galaad.design/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,401,500,501,700,701&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#00364d; --navy-deep:#021b26; --gold:#e2ba89; --bg:#f5f5f7;
+  --tag:rgba(0,54,77,.05); --line:#00364d;
+  --serif:'Lora',Georgia,'Times New Roman',serif;
+  --sans:'Satoshi',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+p,li,figcaption,.cap,.legend{text-wrap:pretty}
+.nw{white-space:nowrap} /* à utiliser dans le HTML : <span class="nw">Mon rôle : préserver</span> */
+body{background:var(--bg);color:var(--navy);font-family:var(--sans);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:min(1476px,100% - 48px);margin-inline:auto}
+.narrow{width:min(1476px,100% - 48px);margin-inline:auto}
+
+/* Nav */
+.topnav{position:relative;z-index:30;display:flex;justify-content:center;padding:40px 16px 0;pointer-events:none}
+.topnav ul{pointer-events:auto;list-style:none;display:flex;gap:40px;background:#fff;border-radius:40px;padding:4px 48px;box-shadow:0 4px 2px rgba(192,192,196,.1)}
+.topnav a{display:flex;align-items:center;padding:12px 24px;border-radius:40px;text-decoration:none;font-weight:500;font-size:14px;line-height:20px;text-transform:uppercase;letter-spacing:.02em;transition:background .2s}
+.topnav a:hover{background:rgba(0,54,77,.04)}
+@media (max-width:600px){.topnav ul{gap:0;padding:4px 8px}.topnav a{padding:12px 16px;font-size:12px;letter-spacing:0}}
+.langsw{pointer-events:auto;position:fixed;top:34px;right:0;z-index:6;display:flex;align-items:center;justify-content:flex-start;width:50px;height:64px;padding:0 0 0 14px;border:0;border-radius:32px 0 0 32px;background:#fff;box-shadow:0 4px 6px rgba(192,192,196,.25);cursor:pointer;transition:background .2s}
+.langsw:hover{background:#eef1f3}
+.langsw img{width:30px;height:24px;display:block;transform:translateY(4px)}
+.langsw .f-fr{display:none}
+html[lang=fr] .langsw .f-en{display:none}html[lang=fr] .langsw .f-fr{display:block}
+.topnav a.on{background:rgba(0,54,77,.08)}
+
+/* Sommaire (cotes relevées sur Figma : 233 x 624) */
+.toc{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:40;width:233px;max-height:calc(100vh - 32px);overflow-y:auto;background:#fff;border:1px solid #ebebeb;border-right:0;border-radius:40px 0 0 40px;box-shadow:0 4px 4px rgba(192,192,196,.25);padding:24px 0 24px 16px;display:none;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc.open{display:block}
+.toc-open{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:39;width:64px;height:72px;border:1px solid #ebebeb;border-right:0;background:#fff;border-radius:36px 0 0 36px;box-shadow:0 4px 4px rgba(192,192,196,.2);cursor:pointer;color:var(--navy);display:none;padding:0 0 0 6px}
+.toc-open.show{display:grid;place-items:center}
+.toc-open svg{width:17px;height:11px;stroke:var(--navy);stroke-width:2;stroke-linecap:round}
+.toc button.x{display:block;margin:0 24px 0 auto;height:30px;background:none;border:0;cursor:pointer;color:var(--navy);font:300 30px/30px var(--sans)}
+.toc a{display:block;white-space:nowrap;text-decoration:none;font:500 14px/20px var(--sans);padding:8px 0;color:var(--navy)}
+.toc a.top{font:700 20px/24px var(--sans);padding:0}
+.toc a.top:first-of-type{margin-top:8px;margin-bottom:16px}
+.toc a.top:hover,.toc a.grp-t:hover{text-decoration:none}
+.toc a.grp-t{font:700 16px/24px var(--serif);padding:0}
+.toc .grp{border-top:1px solid #e9ebee;margin:0 16px 0 8px;padding:8px 0 0}
+.toc a.top.last{position:relative;margin-top:0;padding-top:16px}
+.toc a.top.last::before{content:"";position:absolute;top:0;left:8px;right:16px;height:1px;background:#e9ebee}
+.toc .grp a:not(.grp-t){margin-left:0}
+.toc a.on:not(.top):not(.grp-t){font-weight:700}
+.toc-head{display:flex;align-items:center;justify-content:flex-end;margin:0 24px 8px 0}
+.toc-head button.x{margin:0;display:grid;place-items:center;font-size:0;line-height:0}
+.toc button.x svg{width:20px;height:20px;stroke:var(--navy);stroke-width:2;stroke-linecap:round}
+.langsw-toc{display:none;margin-right:auto;align-items:center;gap:4px;padding:4px;border:1px solid #e9ebee;border-radius:24px;background:#fff;cursor:pointer;color:var(--navy);font:500 13px/20px var(--sans);letter-spacing:.04em}
+@media (max-width:1100px){
+  .topnav .langsw{display:none}
+  .toc a{white-space:normal}
+}
+@media (max-width:900px){
+  .topnav{display:none}
+}
+
+/* Sommaire : cotes communes à toutes les tailles */
+.toc{border:0;box-shadow:inset 0 0 0 1px #ebebeb,0 4px 8px rgba(192,192,196,.35);border-radius:28px;padding:24px 16px 24px 16px;top:68px;right:16px;transform:none;max-height:calc(100dvh - 84px);width:min(300px,calc(100vw - 32px))}
+.toc-head{height:0;margin:0}
+.toc-head button.x{z-index:2;position:absolute;top:28px;right:16px;width:16px;height:16px;margin:0;padding:0;border:0;background:none}
+.toc-head button.x::before{content:"";position:absolute;inset:-12px}
+.toc-head button.x svg{width:16px;height:16px;display:block}
+.toc a.top:first-of-type{margin-top:0}
+.toc .grp{margin:0}
+.toc .grp a{padding-left:8px}
+.toc a.top.last::before{left:0;right:0}
+.topnav .langsw{display:none}
+.toc-open{top:16px;right:16px;transform:none;width:48px;height:48px;padding:0;border:1px solid #ebebeb;border-radius:24px;box-shadow:0 4px 8px rgba(192,192,196,.35)}
+:root{--tw:min(300px,calc(100vw - 32px))}
+.langsw-toc{position:fixed;z-index:41;top:20px;right:16px;box-sizing:border-box;height:40px;min-width:72px;align-items:center;justify-content:center;gap:6px;margin:0;padding:0 12px;border:1px solid #e9ebee;border-radius:20px;background:#fff;box-shadow:0 4px 8px rgba(192,192,196,.35)}
+.langsw-toc svg{width:18px;height:18px;flex:none;display:block}
+.langsw-toc .lg{display:none;font:600 13px/1 var(--sans);letter-spacing:.04em}
+html[lang=fr] .langsw-toc .lg-fr,html[lang=en] .langsw-toc .lg-en{display:block}
+/* Animation : le panneau naît du rond du burger et s'étire jusqu'à sa forme */
+.toc{display:block;visibility:hidden;clip-path:inset(-52px 0 calc(100% + 4px) calc(100% - 48px) round 24px);will-change:clip-path}
+.toc>*{opacity:0;transform:translate3d(0,10px,0)}
+.toc.open{visibility:visible;clip-path:inset(-16px -16px -16px -16px round 44px)}
+.toc.open>*{opacity:1;transform:translate3d(0,0,0)}
+.toc.ready{transition:clip-path .4s cubic-bezier(.55,0,.8,.4),visibility 0s linear .4s}
+.toc.ready>*{transition:opacity .12s ease-out,transform .2s ease-out}
+.toc.ready.open{transition:clip-path .75s cubic-bezier(.3,.8,.2,1),visibility 0s}
+.toc.ready.open>*{transition:opacity .3s ease-out var(--d,.28s),transform .5s cubic-bezier(.2,.8,.2,1) var(--d,.28s)}
+.toc>.toc-head{transform:none!important}
+.toc>:nth-child(1){--d:.26s}.toc>:nth-child(2){--d:.3s}.toc>:nth-child(3){--d:.35s}.toc>:nth-child(4){--d:.4s}.toc>:nth-child(5){--d:.45s}.toc>:nth-child(6){--d:.5s}
+.toc-head button.x svg{opacity:0;transform:rotate(-90deg) scale(.4)}
+.toc.open .toc-head button.x svg{opacity:1;transform:none}
+.toc.ready .toc-head button.x svg{transition:transform .2s ease-out,opacity .1s ease-out}
+.toc.ready.open .toc-head button.x svg{transition:transform .5s cubic-bezier(.34,1.56,.64,1) .42s,opacity .2s ease-out .42s}
+@supports (transition-timing-function:linear(0,1)){
+  .toc.ready.open>*{transition:opacity .3s ease-out var(--d,.28s),transform .8s linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51.4%,0.974 53.8%,0.975 55.1%,0.986 61.1%,0.997 65.7%,1.003 69.9%,1.005 74.7%,1.002 84.6%,1) var(--d,.28s)}
+  .toc.ready.open ~ .langsw-toc{transition:opacity .25s ease-out .28s,transform .9s linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51.4%,0.974 53.8%,0.975 55.1%,0.986 61.1%,0.997 65.7%,1.003 69.9%,1.005 74.7%,1.002 84.6%,1) .28s,visibility 0s}
+  .toc.ready.open .toc-head button.x svg{transition:transform .8s linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51.4%,0.974 53.8%,0.975 55.1%,0.986 61.1%,0.997 65.7%,1.003 69.9%,1.005 74.7%,1.002 84.6%,1) .42s,opacity .2s ease-out .42s}
+}
+.langsw-toc{display:flex;opacity:0;visibility:hidden;transform:translate3d(0,-12px,0) scale(.92);transform-origin:top left;will-change:transform,opacity}
+.toc.open ~ .langsw-toc{opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1)}
+.toc.ready ~ .langsw-toc{transition:opacity .15s ease-out,transform .2s ease-out,visibility 0s linear .2s}
+.toc.ready.open ~ .langsw-toc{transition:opacity .25s ease-out .28s,transform .55s cubic-bezier(.34,1.56,.64,1) .28s,visibility 0s}
+.toc-open{display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .12s ease .3s,visibility 0s linear .42s}
+.toc-open.show{opacity:1;visibility:visible;transition:opacity .15s ease .38s,visibility 0s linear .38s}
+@media (prefers-reduced-motion:reduce){.toc-head button.x svg{transform:none!important;opacity:1!important;transition:none!important}.toc>*{transform:none!important}.toc{clip-path:none!important;opacity:0;transition:opacity .2s ease,visibility 0s linear .2s!important}.toc.open{opacity:1;transition:opacity .2s ease,visibility 0s!important}.toc>*{opacity:1!important;transition:none!important}.langsw-toc,.toc-open{transition-duration:.15s!important;transition-delay:0s!important}}
+@media (min-width:901px){.toc-open{top:42px}.langsw-toc{top:46px}.toc{top:94px;max-height:calc(100dvh - 110px)}}
+@media (min-width:1101px){:root{--tw:248px}.toc{width:248px}}
+.langsw-in{display:none;position:absolute;right:16px;bottom:20px;height:32px;min-width:64px;justify-content:center;box-sizing:border-box;align-items:center;gap:6px;margin:0;padding:0 12px;border:0;border-radius:16px;background:rgba(120,120,128,.12);color:var(--navy);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.langsw-in svg{width:16px;height:16px;flex:none;display:block}
+.langsw-in .lg{display:none;font:600 13px/1 var(--sans);letter-spacing:.04em}
+html[lang=fr] .langsw-in .lg-fr,html[lang=en] .langsw-in .lg-en{display:block}
+.toc>.langsw-in{--d:.55s}
+/* Mobile (<=900) : burger en bas a droite, dans la zone du pouce. Le panneau s'ouvre vers le haut, le burger devient croix sur place, le selecteur de langue est a sa gauche */
+@media (max-width:900px){
+.toc-open{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));opacity:1!important;visibility:visible!important}
+.toc-open svg *{transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.4,0,.2,1),opacity .15s ease}
+.toc-open.is-open .b1{transform:translateY(4.5px) rotate(45deg)}
+.toc-open.is-open .b3{transform:translateY(-4.5px) rotate(-45deg)}
+.toc-open.is-open .b2{opacity:0;transform:scaleX(.2)}
+.toc{top:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 112px - env(safe-area-inset-bottom,0px));clip-path:inset(calc(100% + 8px) 0 -56px calc(100% - 48px) round 24px)}
+.toc-head button.x{display:none}
+.langsw-toc{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:72px;transform:translate3d(12px,0,0) scale(.92);transform-origin:right center}
+.langsw-toc{display:none!important}
+.langsw-in{display:inline-flex}
+}
+
+@supports (transition-timing-function:linear(0,1)){@media (max-width:900px){.toc-open svg *{transition:transform .6s linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51.4%,0.974 53.8%,0.975 55.1%,0.986 61.1%,0.997 65.7%,1.003 69.9%,1.005 74.7%,1.002 84.6%,1),opacity .15s ease}}}
+/* Effet verre depouille façon menu Apple (Liquid Glass) : fond translucide, flou, reflet */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+.toc{background:linear-gradient(160deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.44) 100%);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:0 0 0 .5px rgba(60,60,67,.3),inset 0 0 0 .5px rgba(255,255,255,.6),0 4px 8px rgba(192,192,196,.35)}
+.toc-open,.langsw-toc{background:linear-gradient(160deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,.28) 100%);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);border-color:rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(0,0,0,.07),0 4px 8px rgba(192,192,196,.35)}
+.toc-open{border:0;background:linear-gradient(160deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,.14) 100%);-webkit-backdrop-filter:blur(14px) saturate(1.8) brightness(1.08);backdrop-filter:blur(14px) saturate(1.8) brightness(1.08);box-shadow:0 0 0 .5px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.3),inset 0 0 0 .5px rgba(255,255,255,.2),0 2px 8px rgba(0,0,0,.14)}
+.toc-open svg{transition:stroke .25s ease}
+.toc-open.on-dark svg{stroke:#fff}
+.langsw-toc{background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+}
+
+/* Figures with graceful fallback */
+figure.shot{position:relative}
+figure.shot.missing{aspect-ratio:16/10;display:grid;place-items:center;background:rgba(0,54,77,.05);border:2px dashed rgba(0,54,77,.25);border-radius:40px}
+figure.shot.missing img{display:none}
+figure.shot.missing::after{content:attr(data-label);font-weight:500;font-size:16px;opacity:.6;padding:24px;text-align:center}
+.round{border-radius:clamp(20px,3.5vw,64px);overflow:hidden}
+.card{border-radius:0;overflow:visible;box-shadow:none}
+.card img{filter:none}
+
+/* Hero */
+.hero{margin-top:80px;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse 60% 120% at 50% 0%,#00364d 0%,#00344a 50%,#022026 80%,#021b26 100%)}
+.hero figure.shot.missing{border:0;border-radius:0;background:none;aspect-ratio:1800/621}
+.hero figure.shot.missing::after{color:var(--gold);font:500 clamp(36px,8vw,120px) var(--serif);opacity:1;letter-spacing:.08em}
+
+/* Section titles */
+.h-xl{font:500 clamp(44px,7vw,112px)/1.05 var(--serif);text-align:center}
+.h-l{font:500 clamp(34px,3.6vw,56px)/1.1 var(--serif);text-align:center}
+.sub{font-weight:500;font-size:24px;line-height:1.4;text-align:center;max-width:780px;margin:24px auto 0}
+.eyebrow{font-weight:700;font-size:14px;letter-spacing:.07em;text-transform:uppercase;line-height:1.2}
+.h-xl+.sub{margin-top:24px}
+
+/* Columns */
+section.block{padding:80px 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,724px) minmax(0,352px);justify-content:space-between;gap:48px;margin-top:80px;padding-bottom:80px}
+.cols.ruled{border-bottom:1px solid var(--line)}
+.cols h3{font-weight:700;font-size:32px;line-height:1.2;padding:8px 0}
+.cols p{padding:8px 0;font-size:20px;line-height:1.6}
+.cols .l{display:flex;flex-direction:column;gap:40px}
+.ctx .cols h3,.ctx .cols p{padding-left:8px;padding-right:8px}
+.side{padding-top:8px;display:flex;flex-direction:column;gap:40px}
+.side .eyebrow{margin-bottom:8px}
+.side .val{font-weight:500;font-size:18px;line-height:1.4}
+.tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.tags span{background:var(--tag);border-radius:40px;padding:6px 12px;font-weight:700;font-size:14px;line-height:1.6;white-space:nowrap}
+.avatar{width:200px;height:200px;border-radius:50%;position:relative}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.avatar.missing{border:4px solid var(--gold);background:linear-gradient(180deg,#00364d 41%,#021b26 90%)}
+.avatar.missing::after{content:"JM";position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);font:500 56px var(--serif)}
+@media (max-width:900px){.cols{grid-template-columns:1fr;gap:48px;margin-top:48px}.side{order:-1;align-items:center;text-align:center}.side .tags{justify-content:center}}
+
+/* Case study */
+.case{padding-top:96px}
+.case-head{text-align:center}
+.case-head .round{margin-top:80px}
+.ctx{margin-top:80px}
+
+/* Subsection */
+.subsec{border-top:1px solid var(--line);padding-top:80px;margin-top:80px}
+.subsec header{text-align:center;display:flex;flex-direction:column;align-items:center;gap:0}
+.subsec h3{font:500 64px/1.2 var(--serif);margin-top:8px}
+.subsec .intro{font-weight:500;font-size:24px;line-height:1.4;margin:80px 0 0;max-width:none;text-align:left}
+.subsec .sub{margin:12px auto 0}
+.shots{margin-top:80px;display:flex;flex-direction:column;gap:80px;align-items:center;width:100%}
+.shot-wrap{width:100%;max-width:1476px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.legend{background:rgba(255,255,255,.8);backdrop-filter:blur(10px);border-radius:40px;box-shadow:0 4px 4px rgba(192,192,196,.1);padding:12px 24px;text-align:center;font-size:clamp(13px,1.1vw,17px);letter-spacing:.08em;line-height:1.6;position:relative;z-index:2}
+.legend b{font-weight:700;text-transform:uppercase}
+.legend i{font-style:italic;font-weight:400;letter-spacing:.08em}
+@media (max-width:1280px){.legend{letter-spacing:.04em;width:max-content;max-width:calc(100vw - 48px)}.legend i{letter-spacing:.04em}}
+.shot-wrap figure{width:100%}
+.diagram-label{font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.cap{font-size:14px;text-align:center;max-width:760px;opacity:.85}
+@media (min-width:1000px){html[lang=en] .cap{max-width:none;white-space:nowrap}}
+.subsec.last{margin-bottom:0}
+
+/* Contact */
+.contact{margin-top:96px;padding-bottom:32px}
+.contact .panel{border-radius:30px;background:#021b26 url(assets/contact.webp) center/cover no-repeat;color:var(--bg);padding:80px 120px;display:grid;grid-template-columns:minmax(0,540px) fit-content(380px);gap:96px;align-items:center;justify-content:center}
+.contact h2{font:500 clamp(52px,6.5vw,104px)/1.05 var(--serif)}
+.contact .lead{text-wrap:balance;font-weight:500;font-size:clamp(17px,1.4vw,22px);line-height:1.6;margin-top:48px}
+.btn{display:inline-flex;align-items:center;gap:16px;margin-top:32px;background:var(--bg);color:var(--navy);border-radius:30px;padding:12px 24px;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.ct-list{display:flex;flex-direction:column;gap:24px;list-style:none}
+.ct-list li{display:flex;align-items:center;gap:16px;font-size:clamp(16px,1.4vw,22px);line-height:1.4}
+.ct-list .ic{flex:none;width:32px;height:32px;border-radius:8px;background:rgba(245,245,247,.2);display:grid;place-items:center}
+.ct-list svg{width:16px;height:16px;stroke:#f5f5f7;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ct-list a{text-decoration:none;word-break:break-word}
+.ct-list a:hover{text-decoration:underline}
+@media (min-width:1001px){
+  .contact .panel{column-gap:96px;row-gap:0}
+  .contact .panel>div{display:contents}
+  .contact h2{grid-column:1;grid-row:1;margin-bottom:48px}
+  .contact .lead{grid-column:1;grid-row:2;margin-top:0}
+  .contact .btn{grid-column:1;grid-row:3;justify-self:start}
+  .contact .ct-list{grid-column:2;grid-row:2;align-self:center}
+}
+@media (max-width:900px){.contact .panel{grid-template-columns:1fr;padding:48px 24px;gap:40px}.contact .lead{margin-top:32px}}
+footer{padding:24px 0 48px;text-align:center;font-size:14px;opacity:.6}
+
+/* Responsive */
+html,body{overflow-x:clip}
+:root{--sp:80px;--sp-l:96px}
+@media (max-width:1100px){:root{--sp:64px;--sp-l:80px}}
+@media (max-width:700px){:root{--sp:40px;--sp-l:56px}}
+.subsec h3,.h-l,.h-xl{overflow-wrap:break-word;hyphens:manual}
+.subsec h3{font-size:clamp(32px,5.4vw,64px)}
+.subsec .intro{font-size:clamp(18px,2vw,24px);margin-top:var(--sp)}
+.sub{font-size:clamp(18px,2vw,24px)}
+.cols h3{font-size:clamp(24px,3vw,32px)}
+.cols p{font-size:clamp(17px,1.6vw,20px)}
+.subsec{padding-top:var(--sp);margin-top:var(--sp)}
+.shots{margin-top:var(--sp);gap:var(--sp)}
+.case{padding-top:var(--sp-l)}
+.case-head .round{margin-top:var(--sp)}
+.ctx{margin-top:var(--sp)}
+section.block{padding-top:var(--sp)}
+.cols{margin-top:var(--sp);padding-bottom:var(--sp)}
+.ct-list a,.ct-list li{overflow-wrap:anywhere}
+@media (max-width:900px){.hero{margin-top:96px}}
+@media (max-width:1000px){
+  .contact .panel{grid-template-columns:1fr;padding:64px 40px;gap:48px;justify-content:stretch}
+  .contact .lead{margin-top:32px}
+}
+@media (max-width:700px){
+  .wrap,.narrow{width:calc(100% - 32px)}
+  .hero{border-radius:20px}
+  .legend{border-radius:20px;padding:8px 16px;letter-spacing:.02em;font-size:12px;max-width:100%}
+  .legend i{letter-spacing:.02em}
+  .avatar{width:160px;height:160px}
+  .contact{margin-top:64px}
+  .contact .panel{padding:48px 24px;border-radius:24px}
+  .btn{padding:12px 20px;letter-spacing:.06em}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Navigation principale">
+  <ul>
+    <li><a href="#approche" data-nav="approche">Approche</a></li>
+    <li><a href="#realisations" data-nav="realisations">Réalisations</a></li>
+    <li><a href="#contact" data-nav="contact">Contact</a></li>
+  </ul>
+  <button class="langsw" id="langSw" type="button" aria-label="Changer de langue / Switch language"><img class="f-en" src="assets/flag-en.svg" width="30" height="24" alt=""><img class="f-fr" src="assets/flag-fr.svg" width="30" height="24" alt=""></button>
+</nav>
+
+<button class="toc-open show" id="tocOpen" aria-label="Ouvrir le sommaire"><svg viewBox="0 0 17 11" fill="none"><path class="b1" d="M1 1h15"/><path class="b2" d="M1 5.5h15"/><path class="b3" d="M1 10h15"/></svg></button>
+<aside class="toc" id="toc" aria-label="Sommaire">
+  <div class="toc-head">
+    <button class="x" id="tocClose" aria-label="Fermer le sommaire"><svg viewBox="3 3 16 16" fill="none" aria-hidden="true"><path d="M4 4l14 14M18 4L4 18"/></svg></button>
+  </div>
+  <a class="top" href="#approche">Approche</a>
+  <div class="grp"><a class="grp-t" href="#knowledge">Knowledge Ecosystem</a>
+    <a href="#ke-01">01. La symbiose des usages</a>
+    <a href="#ke-02">02. La recherche augmentée</a>
+    <a href="#ke-03">03. Le système de conception</a>
+    <a href="#ke-04">04. Gouvernance &amp; analytique</a>
+  </div>
+  <div class="grp"><a class="grp-t" href="#chaintrust">Chaintrust</a>
+    <a href="#ct-01">01. Gestion documentaire</a>
+    <a href="#ct-02">02. Gestion des équipes</a>
+    <a href="#ct-03">03. Facturation</a>
+  </div>
+  <div class="grp"><a class="grp-t" href="#datadome">DataDome</a>
+    <a href="#dd-01">01. Monitoring temps réel</a>
+    <a href="#dd-02">02. Analyse &amp; investigation</a>
+    <a href="#dd-03">03. Intelligence artificielle</a>
+  </div>
+  <a class="top last" href="#contact">Contact</a>
+  <button class="langsw-in" id="langSw3" type="button" aria-label="Changer de langue / Switch language"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16"/><ellipse cx="10" cy="10" rx="3.6" ry="8"/></svg><span class="lg lg-fr">FR</span><span class="lg lg-en">EN</span></button>
+</aside>
+<button class="langsw-toc" id="langSw2" type="button" aria-label="Changer de langue / Switch language"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16"/><ellipse cx="10" cy="10" rx="3.6" ry="8"/></svg><span class="lg lg-fr">FR</span><span class="lg lg-en">EN</span></button>
+
+<main>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <figure class="shot" data-label="Galaad, Design produit &amp; systèmes complexes">
+      <img src="assets/logo-banner.webp" srcset="assets/s/logo-banner-1800.webp 1800w, assets/logo-banner.webp 3600w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" fetchpriority="high" data-fr-srcset="assets/s/logo-banner-1800.webp 1800w, assets/logo-banner.webp 3600w" data-en-srcset="assets/s/logo-banner-en-1800.webp 1800w, assets/logo-banner-en.webp 3600w" data-fr-src="assets/logo-banner.webp" data-fr-alt="Galaad, Design produit et systèmes complexes" data-en-src="assets/logo-banner-en.webp" data-en-alt="Galaad, Product Design &amp; Complex Systems" width="3600" height="1242" alt="Galaad, Design produit et systèmes complexes" onerror="this.closest('figure').classList.add('missing')">
+    </figure>
+  </div>
+
+  <!-- APPROCHE -->
+  <section class="block" id="approche">
+    <h2 class="h-l">Approche</h2>
+    <div class="cols ruled">
+      <div class="l">
+        <div><h3>Vision</h3><p>Je vois le design comme le pont entre une technologie complexe et un besoin humain simple. Le design n’est pas un décor, c’est ce qui rend l’expérience possible. Ma vision est de rendre l'usage intuitif, peu importe la complexité des systèmes que nous construisons en arrière-plan.</p></div>
+        <div><h3>Fondation</h3><p>Un produit qui dure se construit sur des bases saines : des bibliothèques de composants et des méthodes de travail partagées. L'objectif est de passer d'un design artisanal à un système industriel cohérent, pour que chaque interface soit rapide à produire et facile à maintenir à travers tout le produit.</p></div>
+        <div><h3>Évolution</h3><p>Le design n'est jamais figé. Mon approche est ancrée dans le réel : confronter nos hypothèses aux utilisateurs, observer les frictions et ajuster le tir. On ne cherche pas la perfection théorique du premier coup, mais une progression constante basée sur les retours d’expérience et les données d’usage.</p></div>
+      </div>
+      <div class="side">
+        <div class="avatar" id="avatar"><img src="assets/avatar.webp" width="400" height="400" alt="Portrait de Johann Molimard" onerror="document.getElementById('avatar').classList.add('missing');this.remove()"></div>
+        <div>
+          <div class="eyebrow">Domaines d'impact</div>
+          <div class="tags"><span>Design Ops</span><span>Product Strategy</span><span>Discovery</span><span>Product Design</span><span>Team Leadership</span></div>
+        </div>
+        <div>
+          <div class="eyebrow">Environnement</div>
+          <div class="val">Produits complexes &amp; Enjeux de scale</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="realisations"></div>
+
+  <!-- ============ KNOWLEDGE ECOSYSTEM ============ -->
+  <section class="case" id="knowledge">
+    <div class="case-head">
+      <h2 class="h-xl">Knowledge Ecosystem</h2>
+      <p class="sub">Architecture d'un univers collaboratif souverain.</p>
+      <figure class="shot round" data-label="Knowledge Ecosystem, visuel d'ouverture" style="margin-top:80px">
+        <img src="assets/hero-knowledge.webp" srcset="assets/s/hero-knowledge-900.webp 900w, assets/s/hero-knowledge-1800.webp 1800w, assets/hero-knowledge.webp 3600w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3600" height="1956" alt="Livre ouvert d'où s'élèvent des cartes translucides, symbole du savoir partagé" onerror="this.closest('figure').classList.add('missing')">
+      </figure>
+    </div>
+
+    <div class="ctx">
+      <h2 class="h-l">Contexte</h2>
+      <div class="cols">
+        <div class="l">
+          <div><h3>Ambition</h3><p>Fluidifier la diffusion du savoir pour renforcer le lien social et stimuler la montée en compétence collective au sein de l’organisation.</p></div>
+          <div><h3>Écosystème</h3><p>Bâtir une solution globale a nécessité de centraliser l’intelligence collective au sein d’une structure unique. En articulant cet environnement hybride autour de la communauté, de la collaboration et du savoir, l'accès à l'expertise est devenu immédiat. Ce socle commun offre désormais un espace de travail parfaitement unifié.</p></div>
+          <div><h3>Stratégie</h3><p>En tant que VP Product &amp; Design, j'ai porté la vision produit de la phase de levée de fonds jusqu'à l'exécution finale. Mon rôle a été d'allier vision stratégique et exécution concrète : j'ai recruté et dirigé l'équipe (Design, Research, Product) tout en restant totalement hands-on sur la conception des piliers majeurs du produit et de son identité de marque. J'ai défini la roadmap et l'architecture globale pour transformer un concept hybride en une solution cohérente, sécurisée et performante.</p></div>
+        </div>
+        <div class="side">
+          <div><div class="eyebrow">Mon rôle</div><div class="val">VP Product &amp; Design</div></div>
+          <div><div class="eyebrow">Domaines d'impact</div><div class="tags"><span>Product Strategy &amp; Vision</span><span>Team Leadership</span><span>Fundraising &amp; Pitching</span><span>Brand Identity</span><span>Product Design</span></div></div>
+          <div><div class="eyebrow">Secteur</div><div class="val">Enterprise SaaS / Knowledge Management</div></div>
+        </div>
+      </div>
+    </div>
+
+    <article class="subsec narrow" id="ke-01">
+      <header>
+        <div class="eyebrow">01. La symbiose des usages</div>
+        <h3>L'espace de travail unifié</h3>
+        <p class="sub">Fusionner l'intelligence collective et les interactions humaines.</p>
+        <p class="intro">L'enjeu a été de centraliser toute la vie d’une organisation dans une interface unique. J’ai structuré le produit autour de quatre piliers : le sentiment d’appartenance (Communautés), le savoir (Agora), le lien social (Feed) et l’instantanéité (Chat). Mon rôle : préserver l’usage de chaque univers tout en créant une navigation fluide. On passe ainsi de la discussion à l’apprentissage sans aucune rupture.</p>
+      </header>
+      <div class="shots">
+        <div class="shot-wrap"><div class="legend"><b>Flux &amp; savoir •</b> <i>Transformer l'interaction sociale en savoir structuré et actionnable</i></div>
+          <figure class="shot card" data-label="Fil d'actualité"><img src="assets/ke-01-a.webp" srcset="assets/s/ke-01-a-900.webp 900w, assets/s/ke-01-a-1800.webp 1800w, assets/ke-01-a.webp 3216w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3216" height="2064" alt="Fil d'actualité : publication d'un post avec média et recommandations" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure>
+          <figure class="shot card" data-label="Éditeur de contenu"><img src="assets/ke-01-b.webp" srcset="assets/s/ke-01-b-900.webp 900w, assets/s/ke-01-b-1800.webp 1800w, assets/ke-01-b.webp 3216w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3216" height="2064" alt="Agora : éditeur de contenu avec médias, titres et citation" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure>
+          <figure class="shot card" data-label="Page article"><img src="assets/ke-01-c.webp" srcset="assets/s/ke-01-c-900.webp 900w, assets/s/ke-01-c-1800.webp 1800w, assets/ke-01-c.webp 3216w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3216" height="2064" alt="Agora : page d'un article avec auteur, avis et contenus associés" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+        <div class="shot-wrap"><div class="legend"><b>Écosystème mobile •</b> <i>Continuité d’expérience et accès au savoir en toute situation</i></div>
+          <figure class="shot card" data-label="Écrans mobiles"><img src="assets/ke-01-d.webp" srcset="assets/s/ke-01-d-900.webp 900w, assets/s/ke-01-d-1800.webp 1800w, assets/ke-01-d.webp 3216w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3216" height="2064" alt="Trois écrans mobiles : fil d'actualité, contenus et cours" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+      </div>
+    </article>
+
+    <article class="subsec narrow" id="ke-02">
+      <header>
+        <div class="eyebrow">02. La recherche augmentée</div>
+        <h3>L’accès universel au savoir</h3>
+        <p class="sub">Supprimer les barrières entre les différents types de contenus pour une vision à 360°.</p>
+        <p class="intro">La recherche n'est pas qu'un filtre, c'est le lien entre toutes les expertises. J’ai conçu ce moteur comme un hub centralisé. Il indexe tout : le savoir formel (cours, articles) et les actifs humains (experts, communautés). Ce décloisonnement garantit une réponse pertinente, peu importe la source. La recherche devient ainsi le véritable outil de navigation globale.</p>
+      </header>
+      <div class="shots">
+        <div class="shot-wrap"><div class="legend"><b>Exploration dynamique •</b> <i>Exploiter la base de connaissance par une recherche prédictive et un retour d'information en temps réel</i></div>
+          <figure class="shot card" data-label="Recherche globale"><img src="assets/ke-02-a.webp" srcset="assets/s/ke-02-a-900.webp 900w, assets/s/ke-02-a-1800.webp 1800w, assets/ke-02-a.webp 3216w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3216" height="2064" alt="Recherche globale en surimpression de l'Agora avec suggestions" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+        <div class="shot-wrap"><div class="legend"><b>Recherche anticipée •</b> <i>Suggestions prédictives et interface optimisée pour une consultation fluide en situation de mobilité</i></div>
+          <figure class="shot card" data-label="Recherche mobile"><img src="assets/ke-02-b.webp" srcset="assets/s/ke-02-b-900.webp 900w, assets/s/ke-02-b-1800.webp 1800w, assets/ke-02-b.webp 3216w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3216" height="2064" alt="Trois écrans mobiles de recherche : tendances, saisie et résultats" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+      </div>
+    </article>
+
+    <article class="subsec narrow" id="ke-03">
+      <header>
+        <div class="eyebrow">03. Le système de conception</div>
+        <h3>L’industrialisation du langage</h3>
+        <p class="sub">Bâtir une infrastructure scalable pour unifier le design et la technique.</p>
+        <p class="intro">Plus qu’une simple bibliothèque, j’ai conçu ce système comme une infrastructure technique liant conception et production. J’ai automatisé le flux : les variables (Tokens) sont propulsées vers GitHub et Storybook Connect assure le pont visuel avec Figma.<br>Cette approche Design Ops garantit une validation technique immédiate et une scalabilité maximale.</p>
+      </header>
+      <div class="shots">
+        <div class="shot-wrap"><div class="legend"><b>Architecture système •</b> <i>Automatiser la synchronisation design-to-code pour une intégrité totale</i></div>
+          <figure class="shot card" data-label="Architecture design-to-code"><img src="assets/ke-03-a.webp" width="3200" height="1492" alt="Schéma : Figma, Token Studio, GitHub, Storybook Connect et application live" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+        <div class="shot-wrap"><div class="legend"><b>Anatomie du système •</b> <i>Définir des spécifications rigoureuses pour garantir une fidélité totale de l'UI.</i></div>
+          <figure class="shot card" data-label="Anatomie d'un composant"><img src="assets/ke-03-b.webp" srcset="assets/s/ke-03-b-900.webp 900w, assets/s/ke-03-b-1800.webp 1800w, assets/ke-03-b.webp 3560w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3560" height="2854" alt="Anatomie d'un composant de publication avec ses spécifications" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+        <div class="shot-wrap"><div class="legend"><b>Langage atomique •</b> <i>Standardiser les variables de design pour optimiser le cycle de production</i></div>
+          <figure class="shot card" data-label="Couleurs et espacements"><img src="assets/ke-03-c.webp" srcset="assets/s/ke-03-c-900.webp 900w, assets/s/ke-03-c-1800.webp 1800w, assets/ke-03-c.webp 3600w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3600" height="3562" alt="Variables de couleur et d'espacement du design system" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure>
+          <figure class="shot card" data-label="Typographies"><img src="assets/ke-03-d.webp" width="3600" height="2200" alt="Bibliothèque typographique A et B" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure>
+          <p class="cap">Aperçu de la bibliothèque core. Le système complet inclut une gamme exhaustive de composants et de tokens sémantiques prêts pour la production.</p></div>
+      </div>
+    </article>
+
+    <article class="subsec narrow" id="ke-04">
+      <header>
+        <div class="eyebrow">04. Gouvernance &amp; analytique</div>
+        <h3>Le centre de contrôle de l’écosystème</h3>
+        <p class="sub">Transformer la donnée en décisions stratégiques et sécuriser la croissance.</p>
+        <p class="intro">Un produit qui dure demande une visibilité totale sur son activité. J’ai conçu cette interface comme un hub de pilotage : elle permet de passer d’une vision micro (l’utilisateur) à une vision macro (le produit). En centralisant les indicateurs clés et la gestion des contenus, j’ai créé un outil de gouvernance robuste. Cette structure garantit l'intégrité des échanges, même face à une adoption massive.</p>
+      </header>
+      <div class="shots">
+        <div class="shot-wrap"><div class="legend"><b>Pilotage stratégique •</b> <i>Monitoring en temps réel de la santé de l'écosystème via les indicateurs d'engagement et de croissance</i></div>
+          <figure class="shot card" data-label="Tableau de bord"><img src="assets/ke-04-a.webp" srcset="assets/s/ke-04-a-900.webp 900w, assets/s/ke-04-a-1800.webp 1800w, assets/ke-04-a.webp 3216w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3216" height="2064" alt="Tableau de bord administrateur : indicateurs d'engagement et de croissance" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+        <div class="shot-wrap"><div class="legend"><b>Cycle de vie des contenus •</b> <i>Orchestration des flux de validation pour garantir la qualité et l'intégrité du savoir partagé</i></div>
+          <figure class="shot card" data-label="Gestion des contenus"><img src="assets/ke-04-b.webp" srcset="assets/s/ke-04-b-900.webp 900w, assets/s/ke-04-b-1800.webp 1800w, assets/ke-04-b.webp 3216w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3216" height="2064" alt="Gestion des contenus : liste des demandes en attente de validation" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure>
+          <figure class="shot card" data-label="Validation d'un contenu"><img src="assets/ke-04-c.webp" srcset="assets/s/ke-04-c-900.webp 900w, assets/s/ke-04-c-1800.webp 1800w, assets/ke-04-c.webp 3216w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3216" height="2064" alt="Validation d'un contenu vidéo avec décision et commentaires" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+        <div class="shot-wrap"><div class="legend"><b>Gestion des accès •</b> <i>Administration sécurisée des rôles et des droits pour protéger la propriété intellectuelle à grande échelle</i></div>
+          <figure class="shot card" data-label="Gestion des utilisateurs"><img src="assets/ke-04-d.webp" srcset="assets/s/ke-04-d-900.webp 900w, assets/s/ke-04-d-1800.webp 1800w, assets/ke-04-d.webp 3216w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3216" height="2064" alt="Gestion des utilisateurs : rôles et droits d'accès" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ CHAINTRUST ============ -->
+  <section class="case" id="chaintrust">
+    <div class="case-head">
+      <h2 class="h-xl">Chaintrust</h2>
+      <p class="sub">Transformer une pile technologique brute en un produit fluide et intelligible.</p>
+      <figure class="shot round" data-label="Chaintrust, visuel d'ouverture" style="margin-top:80px">
+        <img src="assets/hero-chaintrust.webp" srcset="assets/s/hero-chaintrust-900.webp 900w, assets/s/hero-chaintrust-1800.webp 1800w, assets/hero-chaintrust.webp 3600w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3600" height="1956" alt="Graphiques translucides dorés au-dessus d'un smartphone, symbole de la donnée comptable" onerror="this.closest('figure').classList.add('missing')">
+      </figure>
+    </div>
+
+    <div class="ctx">
+      <h2 class="h-l">Contexte</h2>
+      <div class="cols">
+        <div class="l">
+          <div><h3>Ambition</h3><p>Transformer la complexité technique en une expérience fluide pour accélérer l'adoption et l'acquisition clients.</p></div>
+          <div><h3>Écosystème</h3><p>Chaintrust évolue dans un univers où la donnée comptable est reine. À mon arrivée, la richesse technique du produit s'est heurtée à une interface brute, dépourvue de hiérarchie claire. Cette densité a complexifié l’expérience des experts-comptables, masquant la valeur réelle des fonctionnalités disponibles.</p></div>
+          <div><h3>Stratégie</h3><p>Défricher cette pile fonctionnelle a été la priorité pour lui redonner logique et prévisibilité. Cette transformation a reposé sur deux leviers majeurs : la cartographie précise des parcours utilisateurs et la création d’un système de conception robuste.</p></div>
+        </div>
+        <div class="side">
+          <div><div class="eyebrow">Mon rôle</div><div class="val">Head of Design</div></div>
+          <div><div class="eyebrow">Domaines d'impact</div><div class="tags"><span>Product Strategy</span><span>Product Discovery</span><span>Team Management</span><span>Data Management</span><span>Architecture &amp; Design Systems</span></div></div>
+          <div><div class="eyebrow">Secteur</div><div class="val">Fintech / SaaS B2B</div></div>
+        </div>
+      </div>
+    </div>
+
+    <article class="subsec narrow" id="ct-01">
+      <header>
+        <div class="eyebrow">01. Gestion documentaire</div>
+        <h3>Unification des flux métier</h3>
+        <p class="sub">De la vue macro à la gestion granulaire</p>
+        <p class="intro">J’ai conçu cette GED pour absorber une volumétrie massive sans jamais surcharger l’interface. J’ai articulé l’expérience autour de deux modes : la navigation par cartes pour la vision macro et les tableaux haute densité pour le traitement opérationnel. Cette dualité garantit une gestion fluide malgré la densité des informations.</p>
+      </header>
+      <div class="shots">
+        <div class="shot-wrap"><div class="legend"><b>Pilotage visuel •</b> <i>Identification immédiate des dossiers et des priorités</i></div>
+          <figure class="shot" data-label="Pilotage visuel"><img src="assets/ct-01-a.webp" srcset="assets/s/ct-01-a-900.webp 900w, assets/s/ct-01-a-1800.webp 1800w, assets/ct-01-a.webp 3256w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3256" height="2104" alt="Gestion documentaire : vue en cartes des dossiers clients" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+        <div class="shot-wrap"><div class="legend"><b>Architecture de données •</b> <i>Optimisée pour la lecture et le traitement de masse</i></div>
+          <figure class="shot" data-label="Architecture de données"><img src="assets/ct-01-b.webp" srcset="assets/s/ct-01-b-900.webp 900w, assets/s/ct-01-b-1800.webp 1800w, assets/ct-01-b.webp 3256w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3256" height="2104" alt="Gestion documentaire : tableau haute densité" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+        <div class="shot-wrap"><div class="legend"><b>Paramétrage avancé •</b> <i>Offrir une maîtrise complète sur la gestion des comptes et la structure analytique</i></div>
+          <figure class="shot" data-label="Paramétrage avancé"><img src="assets/ct-01-c.webp" srcset="assets/s/ct-01-c-900.webp 900w, assets/s/ct-01-c-1800.webp 1800w, assets/ct-01-c.webp 3256w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3256" height="2104" alt="Gestion documentaire : formulaire de modification client" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+      </div>
+    </article>
+
+    <article class="subsec narrow" id="ct-02">
+      <header>
+        <div class="eyebrow">02. Gestion des équipes</div>
+        <h3>Sécuriser la collaboration</h3>
+        <p class="sub">Maîtriser la hiérarchie et les droits d’accès</p>
+        <p class="intro">Sécuriser la gestion des cabinets comptables a nécessité une structure de droits rigoureuse. J’ai bâti un système de permissions modulaires pour ajuster précisément l’autonomie de chaque collaborateur. Cette architecture simplifie l’administration quotidienne tout en garantissant une sécurité totale des données.</p>
+      </header>
+      <div class="shots">
+        <div class="shot-wrap"><div class="legend"><b>Logique de flux •</b> <i>Cartographie des parcours critiques et des règles de validation</i></div>
+          <figure class="shot" data-label="User Onboarding Workflow"><img src="assets/ct-02-flow1.webp" width="3600" height="1156" alt="Schéma du workflow d'onboarding utilisateur : invitation, profil, niveaux d'accès, notification" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure>
+          <figure class="shot" data-label="Access Management"><img src="assets/ct-02-flow2.webp" width="3200" height="1372" alt="Schéma de la gestion des accès : édition du profil, permissions, désactivation de compte" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+        <div class="diagram-label">De la logique à l'interface</div>
+        <div class="shot-wrap" style="margin-top:-56px"><div class="legend"><b>Administration •</b> <i>Pilotage centralisé des rôles et accès cabinet</i></div>
+          <figure class="shot" data-label="Administration"><img src="assets/ct-02-a.webp" srcset="assets/s/ct-02-a-900.webp 900w, assets/s/ct-02-a-1800.webp 1800w, assets/ct-02-a.webp 3200w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3200" height="2048" alt="Administration : liste des utilisateurs et de leurs rôles" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+        <div class="shot-wrap"><div class="legend"><b>Édition dédiée •</b> <i>Configuration sécurisée des droits utilisateurs</i></div>
+          <figure class="shot" data-label="Édition dédiée"><img src="assets/ct-02-b.webp" srcset="assets/s/ct-02-b-900.webp 900w, assets/s/ct-02-b-1800.webp 1800w, assets/ct-02-b.webp 3256w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3256" height="2104" alt="Édition des droits d'un utilisateur" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+        <div class="shot-wrap"><div class="legend"><b>Invitation •</b> <i>Simplification de la saisie via rôles pré-définis</i></div>
+          <figure class="shot" data-label="Invitation"><img src="assets/ct-02-c.webp" srcset="assets/s/ct-02-c-900.webp 900w, assets/s/ct-02-c-1800.webp 1800w, assets/ct-02-c.webp 3200w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3200" height="2048" alt="Invitation d'un utilisateur avec trois rôles pré-définis : manager, collaborateur, client" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+      </div>
+    </article>
+
+    <article class="subsec narrow" id="ct-03">
+      <header>
+        <div class="eyebrow">03. Facturation</div>
+        <h3>Simplifier la facturation complexe</h3>
+        <p class="sub">Garantir la conformité et l'automatisation fiscale</p>
+        <p class="intro">Le module de facturation a été conçu pour sécuriser un acte légal critique au sein d’un écosystème complexe. J’ai orchestré un flux transactionnel automatisant les calculs fiscaux et la conformité. L’usage du split-screen permet une validation fluide et rigoureuse, garantissant une fiabilité totale à chaque étape.</p>
+      </header>
+      <div class="shots">
+        <div class="shot-wrap"><div class="legend"><b>Choix du document •</b> <i>Accès rapide aux différents flux de facturation métier</i></div>
+          <figure class="shot" data-label="Choix du document"><img src="assets/ct-03-a.webp" srcset="assets/s/ct-03-a-900.webp 900w, assets/s/ct-03-a-1800.webp 1800w, assets/ct-03-a.webp 3256w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3256" height="2104" alt="Choix du document : émettre un devis, une facture ou un avoir" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+        <div class="shot-wrap"><div class="legend"><b>Saisie assistée •</b> <i>Automatisation des calculs et contrôle d’intégrité</i></div>
+          <figure class="shot" data-label="Saisie assistée"><img src="assets/ct-03-b.webp" srcset="assets/s/ct-03-b-900.webp 900w, assets/s/ct-03-b-1800.webp 1800w, assets/ct-03-b.webp 3256w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3256" height="2104" alt="Saisie assistée d'une facture avec calcul automatique des montants" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+        <div class="shot-wrap"><div class="legend"><b>Contrôle final •</b> <i>Validation du document avant émission et intégration</i></div>
+          <figure class="shot" data-label="Contrôle final"><img src="assets/ct-03-c.webp" srcset="assets/s/ct-03-c-900.webp 900w, assets/s/ct-03-c-1800.webp 1800w, assets/ct-03-c.webp 3256w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3256" height="2104" alt="Contrôle final : aperçu du document en split-screen avant émission" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ DATADOME ============ -->
+  <section class="case" id="datadome">
+    <div class="case-head">
+      <h2 class="h-xl">DataDome</h2>
+      <p class="sub">Sécuriser l'intégrité numérique grâce à une détection en temps réel</p>
+      <figure class="shot round" data-label="DataDome, visuel d'ouverture" style="margin-top:80px">
+        <img src="assets/hero-datadome.webp" srcset="assets/s/hero-datadome-900.webp 900w, assets/s/hero-datadome-1800.webp 1800w, assets/hero-datadome.webp 3600w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3600" height="1956" alt="Panneaux de verre autour d'un cadenas, symbole de la cybersécurité" onerror="this.closest('figure').classList.add('missing')">
+      </figure>
+    </div>
+
+    <div class="ctx">
+      <h2 class="h-l">Contexte</h2>
+      <div class="cols">
+        <div class="l">
+          <div><h3>Ambition</h3><p>Maîtriser l’exposition aux menaces par un pilotage en temps réel afin de garantir une sécurité absolue sans jamais entraver la croissance du business.</p></div>
+          <div><h3>Écosystème</h3><p>DataDome évolue dans le secteur critique de la cybersécurité, une course contre la montre permanente face aux bots. La plateforme traite des milliards de requêtes, mais cette puissance technique s'est heurtée à une complexité de données qui a saturé les équipes de sécurité. Ce flux d'informations massif a rendu l'outil difficile à exploiter pour identifier les menaces réelles.</p></div>
+          <div><h3>Stratégie</h3><p>Transformer cette puissance brute en une interface de pilotage intuitive a été le pivot de ma stratégie. La refonte du dashboard principal a imposé une hiérarchie visuelle radicale et une datavisualisation "actionnable". Cette structure a permis de convertir la complexité technique en une aide à la décision immédiate.</p></div>
+        </div>
+        <div class="side">
+          <div><div class="eyebrow">Mon rôle</div><div class="val">Lead Product Designer</div></div>
+          <div><div class="eyebrow">Domaines d'impact</div><div class="tags"><span>Real-time Monitoring</span><span>Product Discovery</span><span>Data-Driven Design</span><span>Data Visualization</span></div></div>
+          <div><div class="eyebrow">Secteur</div><div class="val">Cybersécurité / SaaS B2B Enterprise</div></div>
+        </div>
+      </div>
+    </div>
+
+    <article class="subsec narrow" id="dd-01">
+      <header>
+        <div class="eyebrow">01. Monitoring temps réel</div>
+        <h3>Rendre la menace visible</h3>
+        <p class="sub">Une tour de contrôle pensée pour une vigilance de chaque instant</p>
+        <p class="intro">Ce dashboard a été conçu comme un cockpit de sécurité dédié aux salles de contrôle. J’ai structuré l’interface autour d’une hiérarchie visuelle radicale pour extraire la vérité du trafic en temps réel. Cette approche permet aux équipes de détecter les menaces et de basculer instantanément d’une surveillance globale à l’isolation immédiate des attaques.</p>
+      </header>
+      <div class="shots">
+        <div class="shot-wrap"><div class="legend"><b>Monitoring live •</b> <i>Clarté visuelle immédiate pour une vigilance continue</i></div>
+          <figure class="shot card" data-label="Monitoring live"><img src="assets/dd-01.webp" srcset="assets/s/dd-01-900.webp 900w, assets/s/dd-01-1800.webp 1800w, assets/dd-01.webp 3216w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3216" height="1816" alt="Dashboard de monitoring temps réel avec carte des attaques et indicateurs" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+      </div>
+    </article>
+
+    <article class="subsec narrow" id="dd-02">
+      <header>
+        <div class="eyebrow">02. Analyse &amp; investigation</div>
+        <h3>Anatomie d’une attaque</h3>
+        <p class="sub">Traduire le signal technique en évidence opérationnelle</p>
+        <p class="intro">Après la détection vient le temps de la preuve. J’ai structuré les vues de logs pour révéler les vecteurs d’attaque en temps réel. J’ai remplacé les tableaux denses par une interface hiérarchisée qui rend l’investigation fluide. L’utilisateur identifie la menace et accède immédiatement aux recommandations pour la neutraliser.</p>
+      </header>
+      <div class="shots">
+        <div class="shot-wrap"><div class="legend"><b>Vulnerability scan •</b> <i>Identification des endpoints exposés et scoring de sévérité</i></div>
+          <figure class="shot card" data-label="Vulnerability scan"><img src="assets/dd-02.webp" srcset="assets/s/dd-02-900.webp 900w, assets/s/dd-02-1800.webp 1800w, assets/dd-02.webp 3216w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3216" height="4090" alt="Vue d'analyse d'un scan de vulnérabilités avec scoring de sévérité" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+      </div>
+    </article>
+
+    <article class="subsec narrow" id="dd-03">
+      <header>
+        <div class="eyebrow">03. Intelligence artificielle</div>
+        <h3>La défense augmentée</h3>
+        <p class="sub">Neutraliser les menaces sophistiquées par l'analyse d'intention</p>
+        <p class="intro">Face aux bots qui imitent l’humain, la détection statique est devenue obsolète. J’ai conçu une interface capable de rendre intelligibles les décisions de l’IA. La visualisation des patterns et des scores en temps réel permet d’automatiser la défense, tout en gardant une supervision humaine sur les attaques les plus complexes.</p>
+      </header>
+      <div class="shots">
+        <div class="shot-wrap"><div class="legend"><b>AI agent control •</b> <i>Analyse comportementale et scoring de menace prédictif</i></div>
+          <figure class="shot card" data-label="AI agent control"><img src="assets/dd-03.webp" srcset="assets/s/dd-03-900.webp 900w, assets/s/dd-03-1800.webp 1800w, assets/dd-03.webp 3216w" sizes="(min-width:1500px) 1476px, calc(100vw - 32px)" width="3216" height="3168" alt="Interface de contrôle des agents IA avec scoring de menace prédictif" loading="lazy" onerror="this.closest('figure').classList.add('missing')"></figure></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <div class="panel">
+      <div>
+        <h2>Contact</h2>
+        <p class="lead">Bâtir des systèmes robustes est avant tout un effort collectif. Si vous avez des défis complexes à structurer, je serais ravi d'y apporter mon regard et mon expérience.</p>
+        <a class="btn" href="https://calendly.com/johann-galaad/one-on-one" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00364d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          Réserver un créneau
+        </a>
+      </div>
+      <ul class="ct-list">
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg></span><a href="mailto:johann@galaad.design">johann@galaad.design</a></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Paris / Remote</span></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v7M7 7v.01M11 17v-4a2.5 2.5 0 0 1 5 0v4M11 10v7"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg></span><a href="https://www.linkedin.com/in/johann-molimard" target="_blank" rel="noopener">linkedin.com/in/johann-molimard</a></li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+</main>
+<footer>© Johann Molimard, Galaad</footer>
+
+<script>
+(function(){
+  var toc=document.getElementById('toc'),open=document.getElementById('tocOpen'),close=document.getElementById('tocClose');
+  function setToc(v){toc.classList.toggle('open',v);open.classList.toggle('show',!v);open.classList.toggle('is-open',v);open.setAttribute('aria-label',v?'Fermer le sommaire':'Ouvrir le sommaire')}
+  var manual=false,fits=function(){return window.innerWidth>=2036};
+  close.addEventListener('click',function(){manual=true;setToc(false)});
+  open.addEventListener('click',function(){manual=true;setToc(!toc.classList.contains('open'))});
+  setToc(fits());
+  var dk=function(){var pn=document.querySelector('.contact .panel');if(!pn)return;var b=open.getBoundingClientRect(),r=pn.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;open.classList.toggle('on-dark',cy>r.top&&cy<r.bottom&&cx>r.left&&cx<r.right)};
+  window.addEventListener('scroll',dk,{passive:true});window.addEventListener('resize',dk);dk();
+  requestAnimationFrame(function(){requestAnimationFrame(function(){toc.classList.add('ready')})});
+  window.addEventListener('resize',function(){if(!manual)setToc(fits())});
+  var small=function(){return window.innerWidth<=1100};
+  toc.addEventListener('click',function(e){if(small()&&e.target.closest('a'))setToc(false)});
+  document.addEventListener('click',function(e){if(small()&&toc.classList.contains('open')&&!toc.contains(e.target)&&!open.contains(e.target)&&!e.target.closest('#langSw2'))setToc(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toc.classList.contains('open'))setToc(false)});
+
+  var navLinks=[].slice.call(document.querySelectorAll('[data-nav]'));
+  var tocLinks=[].slice.call(document.querySelectorAll('.toc a'));
+  var targets=['approche','knowledge','ke-01','ke-02','ke-03','ke-04','chaintrust','ct-01','ct-02','ct-03','datadome','dd-01','dd-02','dd-03','contact'].map(function(id){return document.getElementById(id)}).filter(Boolean);
+  function sec(id){return id==='approche'?'approche':id==='contact'?'contact':'realisations'}
+  var tick=false;
+  function spy(){
+    tick=false;
+    var line=window.innerHeight*0.35,cur=null;
+    targets.forEach(function(t){if(t.getBoundingClientRect().top<=line)cur=t});
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur=targets[targets.length-1];
+    var id=cur?cur.id:'approche';
+    navLinks.forEach(function(a){a.classList.toggle('on',!!id&&a.dataset.nav===sec(id))});
+    tocLinks.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy)}},{passive:true});
+  window.addEventListener('resize',spy);spy();
+})();
+
+/* Typographie FR : jamais de : ; ? ! % isolé en début de ligne, jamais de fin de bloc à 1-2 mots.
+   Groupes "mot + espace + mot" en white-space:nowrap (espaces normales, largeur inchangée). */
+(function(){
+  var PUNCT=/^[:;?!»%]/;
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function segHtml(txt,k){
+    var NARROW=window.innerWidth<900;
+    var w=txt.split(' '),n=w.length,out='',i=0;
+    var EN=document.documentElement.lang==='en';
+    function glued(j){ /* espace entre mot j et j+1 insécable ? */
+      if(NARROW)return j+1<n&&PUNCT.test(w[j+1]); /* petits écrans : seule la ponctuation reste collée */
+      if(EN){
+        if(j+1<n&&PUNCT.test(w[j+1]))return true;
+        if(j<n-1&&/^(?:I|a|A)$/.test(w[j]))return true;
+        return j>=n-k-1&&k>0&&j<n-1&&j>=n-k;
+      }
+      if(j+1<n&&PUNCT.test(w[j+1]))return true;
+      if(j+2<n&&w[j+2]===':')return true; /* deux mots avant « : » restent avec lui */
+      if(j<n-1&&/^(?:[A-Za-zÀ-ÿ]{1,3}|[jJ][’']ai)$/.test(w[j]))return true; /* mots courts (le, de, il, j’ai…) jamais en fin de ligne */
+      if(j+1<n&&/^(?:de|d[’']|du|des|à|au|aux|en)$/i.test(w[j+1]))return true; /* le mot avant « de / à / en » reste avec lui */
+      if(/^(?:elle|elles|ils|nous|vous|cette|cela|ceci)$/i.test(w[j]))return true;
+      if(w[j]==='«'||w[j]===':')return true; /* « et : restent attachés au mot suivant */
+      return j>=n-k-1&&k>0&&j<n-1&&j>=n-k;
+    }
+    while(i<n){
+      var j=i;while(j<n-1&&glued(j)&&j-i<7)j++;
+      var g=w.slice(i,j+1).join(' ');
+      out+=(j>i?'<span style="white-space:nowrap">'+esc(g)+'</span>':esc(g));
+      if(j<n-1)out+=' ';
+      i=j+1;
+    }
+    return out;
+  }
+  var els=[];
+  document.querySelectorAll('p,h1,h2,h3,figcaption,.cap,.legend,.tags span,.eyebrow,.intro,.sub').forEach(function(el){
+    var ok=[].every.call(el.childNodes,function(c){return c.nodeType===3||c.nodeName==='BR';});
+    if(!ok||!el.textContent.trim())return;
+    var segs=[].map.call(el.childNodes,function(c){return c.nodeType===3?c.nodeValue:null;});
+    els.push({el:el,segs:segs,tail:!!el.matches('.intro,.cols p,.cap,.legend,.side p')});
+  });
+  function render(it,k){
+    it.el.innerHTML=it.segs.map(function(sg,i){
+      if(sg===null)return '<br>';
+      var trimmed=sg.replace(/\s+$/,'');
+      var lastText=true;for(var m=i+1;m<it.segs.length;m++){if(it.segs[m]!==null){lastText=false;break;}}
+      /* la fin de chaque segment (avant <br> ou fin de bloc) reçoit la règle de queue */
+      var words=trimmed.split(' ').length;
+      return segHtml(trimmed,words>5?k:0)+(sg.length>trimmed.length?' ':'');
+    }).join('');
+  }
+  function lastRatio(it){
+    var r=document.createRange(),res=1;
+    var rects=[].slice.call((r.selectNodeContents(it.el),r.getClientRects())).filter(function(x){return x.width>1;});
+    if(!rects.length)return 1;
+    /* on regarde la dernière ligne de chaque segment : on prend la plus courte */
+    var tops=[];rects.forEach(function(x){var t=Math.round(x.top);if(tops.indexOf(t)<0)tops.push(t);});
+    tops.sort(function(a,b){return a-b;});
+    if(tops.length<2)return 1;
+    var W=it.el.getBoundingClientRect().width,min=1;
+    tops.forEach(function(t,idx){
+      var nextT=tops[idx+1];
+      var lineRects=rects.filter(function(x){return Math.round(x.top)===t;});
+      var l=Math.min.apply(null,lineRects.map(function(x){return x.left;})),rr=Math.max.apply(null,lineRects.map(function(x){return x.right;}));
+      /* une ligne est dernière de segment si la suivante démarre à gauche en dessous d'un saut (br) : on approxime par "ligne courte suivie d'une ligne pleine ou de la fin" */
+      var isLast=(idx===tops.length-1)||((rr-l)/W<0.45&&(function(){var nx=rects.filter(function(x){return Math.round(x.top)===nextT;});var nl=Math.min.apply(null,nx.map(function(x){return x.left;})),nrr=Math.max.apply(null,nx.map(function(x){return x.right;}));return true;})());
+      if(isLast)min=Math.min(min,(rr-l)/W);
+    });
+    return min;
+  }
+  function fix(){
+    els.forEach(function(it){
+      render(it,0);
+      if(!it.tail||window.innerWidth<900)return;
+      /* dernière ligne courte (< 30% de la largeur) : on lie les 3 derniers mots, jusqu'à 6 si besoin */
+      if(lastRatio(it)>=0.3)return;
+      for(var k=3;k<=6;k++){
+        render(it,k);
+        if(lastRatio(it)>=0.14)break;
+      }
+    });
+  }
+  window.__typo={els:els,fix:fix};
+  var t;
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fix);
+  window.addEventListener('load',fix);
+  window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fix,150);});
+})();
+
+/* Bascule FR / EN : dictionnaire clé = texte FR normalisé */
+(function(){
+  var EN_DICT={"Approche": "Methodology", "Réalisations": "Work", "Contact": "Contact", "×": "×", "Knowledge Ecosystem": "Knowledge Ecosystem", "01. La symbiose des usages": "01. Usage Symbiosis", "02. La recherche augmentée": "02. Augmented Search", "03. Le système de conception": "03. Design System", "04. Gouvernance & analytique": "04. Governance & Analytics", "Chaintrust": "Chaintrust", "01. Gestion documentaire": "01. Document Management", "02. Gestion des équipes": "02. Team Management", "03. Facturation": "03. Billing", "DataDome": "DataDome", "01. Monitoring temps réel": "01. Real-time Monitoring", "02. Analyse & investigation": "02. Analysis & Investigation", "03. Intelligence artificielle": "03. Artificial Intelligence", "Vision": "Vision", "Je vois le design comme le pont entre une technologie complexe et un besoin humain simple. Le design n’est pas un décor, c’est ce qui rend l’expérience possible. Ma vision est de rendre l'usage intuitif, peu importe la complexité des systèmes que nous construisons en arrière-plan.": "Bridging the gap between complex tech and human needs. Design isn’t an ornament; it is the core enabler of the experience itself. I focus on making interactions feel intuitive, regardless of the underlying system’s complexity.", "Fondation": "Foundations", "Un produit qui dure se construit sur des bases saines : des bibliothèques de composants et des méthodes de travail partagées. L'objectif est de passer d'un design artisanal à un système industriel cohérent, pour que chaque interface soit rapide à produire et facile à maintenir à travers tout le produit.": "Scalability starts with a robust design infrastructure. My approach replaces fragmented design with a coherent industrial system. By implementing shared libraries and unified workflows, we move away from artisanal methods toward a production model built for speed and long-term maintainability.", "Évolution": "Evolution", "Le design n'est jamais figé. Mon approche est ancrée dans le réel : confronter nos hypothèses aux utilisateurs, observer les frictions et ajuster le tir. On ne cherche pas la perfection théorique du premier coup, mais une progression constante basée sur les retours d’expérience et les données d’usage.": "Design is never static; it is an iterative process. My approach is grounded in reality: validating hypotheses with real users, identifying friction, and adjusting the course. The goal is not theoretical perfection, but constant progression fueled by feedback and usage data.", "Domaines d'impact": "Impact domains", "Design Ops": "Design Ops", "Product Strategy": "Product Strategy", "Discovery": "Discovery", "Product Design": "Product Design", "Team Leadership": "Team Leadership", "Environnement": "Environment", "Produits complexes & Enjeux de scale": "Complex Products & Scaling Dynamics", "Architecture d'un univers collaboratif souverain.": "Building a sovereign collaborative workspace.", "Contexte": "Context", "Ambition": "Ambition", "Fluidifier la diffusion du savoir pour renforcer le lien social et stimuler la montée en compétence collective au sein de l’organisation.": "Enhancing social bonds and catalyzing collective growth by making knowledge sharing seamless within the organization.", "Écosystème": "Ecosystem", "Bâtir une solution globale a nécessité de centraliser l’intelligence collective au sein d’une structure unique. En articulant cet environnement hybride autour de la communauté, de la collaboration et du savoir, l'accès à l'expertise est devenu immédiat. Ce socle commun offre désormais un espace de travail parfaitement unifié.": "Building a global solution required unifying collective intelligence within a single structure. By organizing this hybrid environment around community, collaboration, and knowledge, access to expertise became instantaneous. This shared foundation now provides a perfectly integrated workspace.", "Stratégie": "Strategy", "En tant que VP Product & Design, j'ai porté la vision produit de la phase de levée de fonds jusqu'à l'exécution finale. Mon rôle a été d'allier vision stratégique et exécution concrète : j'ai recruté et dirigé l'équipe (Design, Research, Product) tout en restant totalement hands-on sur la conception des piliers majeurs du produit et de son identité de marque. J'ai défini la roadmap et l'architecture globale pour transformer un concept hybride en une solution cohérente, sécurisée et performante.": "As VP of Product & Design, I drove the product vision from initial fundraising to final execution. I combined high-level strategy with hands-on design, leading the Product and Design teams while crafting the platform's core pillars and brand identity. Defining the roadmap and global architecture allowed me to convert a hybrid concept into a secure, scalable, and high-performance solution.", "Mon rôle": "My role", "VP Product & Design": "VP of Product & Design", "Product Strategy & Vision": "Product Strategy & Vision", "Fundraising & Pitching": "Fundraising & Pitching", "Brand Identity": "Brand Identity", "Secteur": "Industry", "Enterprise SaaS / Knowledge Management": "Enterprise SaaS / Knowledge Management", "L'espace de travail unifié": "The Unified Workspace", "Fusionner l'intelligence collective et les interactions humaines.": "Merging collective intelligence and human interaction.", "L'enjeu a été de centraliser toute la vie d’une organisation dans une interface unique. J’ai structuré le produit autour de quatre piliers : le sentiment d’appartenance (Communautés), le savoir (Agora), le lien social (Feed) et l’instantanéité (Chat). Mon rôle : préserver l’usage de chaque univers tout en créant une navigation fluide. On passe ainsi de la discussion à l’apprentissage sans aucune rupture.": "The objective was to centralize an entire organization’s lifecycle within a single interface. I structured the product around four core pillars: belonging (Communities), knowledge (Agora), social connection (Feed), and immediacy (Chat). My priority was to preserve the unique utility of each space while ensuring fluid navigation—allowing users to transition from discussion to learning without friction.", "Flux & savoir •": "Flow & knowledge •", "Transformer l'interaction sociale en savoir structuré et actionnable": "Converting social engagement into structured, actionable insights", "Écosystème mobile •": "Mobile ecosystem •", "Continuité d’expérience et accès au savoir en toute situation": "Seamless experience and knowledge accessibility in any context", "L’accès universel au savoir": "Universal Knowledge Access", "Supprimer les barrières entre les différents types de contenus pour une vision à 360°.": "Breaking down content silos for a 360-degree perspective.", "La recherche n'est pas qu'un filtre, c'est le lien entre toutes les expertises. J’ai conçu ce moteur comme un hub centralisé. Il indexe tout : le savoir formel (cours, articles) et les actifs humains (experts, communautés). Ce décloisonnement garantit une réponse pertinente, peu importe la source. La recherche devient ainsi le véritable outil de navigation globale.": "Beyond a simple filter, search serves as the vital link between every form of expertise. Designed as a centralized hub, the engine indexes everything from formal content to human intelligence. By eliminating content silos, we guarantee relevant results across any source, making search the primary gateway for navigation throughout the entire ecosystem.", "Exploration dynamique •": "Dynamic exploration •", "Exploiter la base de connaissance par une recherche prédictive et un retour d'information en temps réel": "Unlocking the knowledge base with predictive search and instantaneous insights", "Recherche anticipée •": "Predictive discovery •", "Suggestions prédictives et interface optimisée pour une consultation fluide en situation de mobilité": "Predictive suggestions and refined interface for fluid mobile consultation", "L’industrialisation du langage": "Language Industrialization", "Bâtir une infrastructure scalable pour unifier le design et la technique.": "Building a scalable infrastructure to unify design and engineering.", "Plus qu’une simple bibliothèque, j’ai conçu ce système comme une infrastructure technique liant conception et production. J’ai automatisé le flux : les variables (Tokens) sont propulsées vers GitHub et Storybook Connect assure le pont visuel avec Figma. Cette approche Design Ops garantit une validation technique immédiate et une scalabilité maximale.": "More than a simple library, I architected this system as a technical infrastructure bridging design and production. I automated the workflow: design tokens are synced to GitHub, while Storybook Connect creates a visual bridge with Figma. This Design Ops methodology ensures instant technical validation and maximum scalability.", "Architecture système •": "System architecture •", "Automatiser la synchronisation design-to-code pour une intégrité totale": "Automating design-to-code synchronization for total integrity", "Anatomie du système •": "System anatomy •", "Définir des spécifications rigoureuses pour garantir une fidélité totale de l'UI.": "Setting rigorous standards to ensure total UI fidelity.", "Langage atomique •": "Atomic language •", "Standardiser les variables de design pour optimiser le cycle de production": "Standardizing design tokens to streamline the production workflow", "Aperçu de la bibliothèque core. Le système complet inclut une gamme exhaustive de composants et de tokens sémantiques prêts pour la production.": "Core library preview. The complete system features an exhaustive array of semantic tokens and components engineered for production.", "Le centre de contrôle de l’écosystème": "The Ecosystem Control Center", "Transformer la donnée en décisions stratégiques et sécuriser la croissance.": "Turning data into strategic decisions and securing growth.", "Un produit qui dure demande une visibilité totale sur son activité. J’ai conçu cette interface comme un hub de pilotage : elle permet de passer d’une vision micro (l’utilisateur) à une vision macro (le produit). En centralisant les indicateurs clés et la gestion des contenus, j’ai créé un outil de gouvernance robuste. Cette structure garantit l'intégrité des échanges, même face à une adoption massive.": "A lasting product requires total visibility into its activity. I designed this interface as a command hub, enabling a seamless transition from micro-level user insights to macro-level product performance. By centralizing key indicators and content management, I built a robust governance tool that ensures platform integrity, even during periods of massive adoption.", "Pilotage stratégique •": "Strategic steering •", "Monitoring en temps réel de la santé de l'écosystème via les indicateurs d'engagement et de croissance": "Real-time monitoring of ecosystem health through engagement and growth indicators", "Cycle de vie des contenus •": "Content lifecycle •", "Orchestration des flux de validation pour garantir la qualité et l'intégrité du savoir partagé": "Orchestrating validation workflows to ensure the quality and integrity of shared knowledge", "Gestion des accès •": "Access control •", "Administration sécurisée des rôles et des droits pour protéger la propriété intellectuelle à grande échelle": "Secure role-based management to safeguard intellectual property during high-scale growth", "Transformer une pile technologique brute en un produit fluide et intelligible.": "Evolving a complex tech stack into a clear, fluid user experience", "Transformer la complexité technique en une expérience fluide pour accélérer l'adoption et l'acquisition clients.": "Transforming technical complexity into a seamless experience to drive adoption and customer acquisition", "Chaintrust évolue dans un univers où la donnée comptable est reine. À mon arrivée, la richesse technique du produit s'est heurtée à une interface brute, dépourvue de hiérarchie claire. Cette densité a complexifié l’expérience des experts-comptables, masquant la valeur réelle des fonctionnalités disponibles.": "In the accounting data ecosystem, precision is key. However, Chaintrust’s technical richness was bottlenecked by an unrefined interface. The lack of visual hierarchy made the tool difficult for accountants to navigate, hiding the product's core capabilities behind a dense and unintuitive experience.", "Défricher cette pile fonctionnelle a été la priorité pour lui redonner logique et prévisibilité. Cette transformation a reposé sur deux leviers majeurs : la cartographie précise des parcours utilisateurs et la création d’un système de conception robuste.": "My priority was to unpack the functional stack to ensure a logical and predictable experience. This was achieved through two major drivers: accurate user journey mapping and building a robust design system.", "Head of Design": "Head of Design", "Product Discovery": "Product Discovery", "Team Management": "Team Management", "Data Management": "Data Management", "Architecture & Design Systems": "Architecture & Design Systems", "Fintech / SaaS B2B": "Fintech / SaaS B2B", "Unification des flux métier": "Unifying Business Workflows", "De la vue macro à la gestion granulaire": "From macro overview to granular management.", "J’ai conçu cette GED pour absorber une volumétrie massive sans jamais surcharger l’interface. J’ai articulé l’expérience autour de deux modes : la navigation par cartes pour la vision macro et les tableaux haute densité pour le traitement opérationnel. Cette dualité garantit une gestion fluide malgré la densité des informations.": "I designed this DMS (Document Management System) to handle massive data volumes without ever cluttering the UI. I structured the experience around two distinct modes: card navigation for a macro overview and high-density tables for operational tasks. This dual approach ensures fluid management regardless of information density.", "Pilotage visuel •": "Visual steering •", "Identification immédiate des dossiers et des priorités": "Immediate identification of cases and priorities", "Architecture de données •": "Data architecture •", "Optimisée pour la lecture et le traitement de masse": "Engineered for high-volume viewing and batch processing.", "Paramétrage avancé •": "Advanced settings •", "Offrir une maîtrise complète sur la gestion des comptes et la structure analytique": "Providing full control over account management and analytical structures", "Sécuriser la collaboration": "Ensuring Secure Collaboration", "Maîtriser la hiérarchie et les droits d’accès": "Advanced management of hierarchy and access control.", "Sécuriser la gestion des cabinets comptables a nécessité une structure de droits rigoureuse. J’ai bâti un système de permissions modulaires pour ajuster précisément l’autonomie de chaque collaborateur. Cette architecture simplifie l’administration quotidienne tout en garantissant une sécurité totale des données.": "Safeguarding accounting firm operations demanded a robust permission framework. I developed a modular access system that allows for granular control over user autonomy. This architecture streamlines day-to-day administration while maintaining absolute data integrity.", "Logique de flux •": "Workflow logic •", "Cartographie des parcours critiques et des règles de validation": "Mapping critical user journeys and approval logic", "De la logique à l'interface": "Bridging logic and interface", "Administration •": "Administration •", "Pilotage centralisé des rôles et accès cabinet": "Centralized management of firm roles and access", "Édition dédiée •": "Dedicated editor •", "Configuration sécurisée des droits utilisateurs": "Secure configuration of user permissions", "Invitation •": "Invitation •", "Simplification de la saisie via rôles pré-définis": "Simplified setup through preset roles", "Simplifier la facturation complexe": "Simplifying Complex Invoicing", "Garantir la conformité et l'automatisation fiscale": "Ensuring compliance and tax automation.", "Le module de facturation a été conçu pour sécuriser un acte légal critique au sein d’un écosystème complexe. J’ai orchestré un flux transactionnel automatisant les calculs fiscaux et la conformité. L’usage du split-screen permet une validation fluide et rigoureuse, garantissant une fiabilité totale à chaque étape.": "This billing module secures critical legal actions within a complex environment. I built an automated transactional flow for tax calculations and compliance. Through a split-screen design, I enabled a rigorous yet fluid validation process that ensures absolute reliability at every touchpoint.", "Choix du document •": "Document picker •", "Accès rapide aux différents flux de facturation métier": "Instant navigation across business billing flows", "Saisie assistée •": "Smart input •", "Automatisation des calculs et contrôle d’intégrité": "Automated calculations and integrity checks", "Contrôle final •": "Final review •", "Validation du document avant émission et intégration": "Document validation before issuance and integration", "Sécuriser l'intégrité numérique grâce à une détection en temps réel": "Safeguarding digital integrity with real-time threat detection", "Maîtriser l’exposition aux menaces par un pilotage en temps réel afin de garantir une sécurité absolue sans jamais entraver la croissance du business.": "Managing threat exposure with real-time monitoring to ensure robust security that supports, rather than stifles, business expansion.", "DataDome évolue dans le secteur critique de la cybersécurité, une course contre la montre permanente face aux bots. La plateforme traite des milliards de requêtes, mais cette puissance technique s'est heurtée à une complexité de données qui a saturé les équipes de sécurité. Ce flux d'informations massif a rendu l'outil difficile à exploiter pour identifier les menaces réelles.": "In the fast-paced world of bot mitigation, DataDome handles billions of daily requests. However, this technical scale resulted in a level of data complexity that saturated security operations. The sheer volume of information became a barrier, making it challenging to extract actionable insights and isolate genuine threats.", "Transformer cette puissance brute en une interface de pilotage intuitive a été le pivot de ma stratégie. La refonte du dashboard principal a imposé une hiérarchie visuelle radicale et une datavisualisation \"actionnable\". Cette structure a permis de convertir la complexité technique en une aide à la décision immédiate.": "Transforming this raw power into an intuitive management interface was the core of my strategy. The redesign of the main dashboard required a radical visual hierarchy and \"actionable\" data visualization. This structure successfully converted technical complexity into immediate decision support.", "Lead Product Designer": "Lead Product Designer", "Real-time Monitoring": "Real-time Monitoring", "Data-Driven Design": "Data-Driven Design", "Data Visualization": "Data Visualization", "Cybersécurité / SaaS B2B Enterprise": "Cybersecurity / B2B Enterprise SaaS", "Rendre la menace visible": "Making threats visible", "Une tour de contrôle pensée pour une vigilance de chaque instant": "A control tower designed for constant vigilance.", "Ce dashboard a été conçu comme un cockpit de sécurité dédié aux salles de contrôle. J’ai structuré l’interface autour d’une hiérarchie visuelle radicale pour extraire la vérité du trafic en temps réel. Cette approche permet aux équipes de détecter les menaces et de basculer instantanément d’une surveillance globale à l’isolation immédiate des attaques.": "Designed as a security cockpit, this dashboard prioritizes a radical visual hierarchy to reveal the truth within real-time traffic. The architecture empowers teams to detect threats and shift instantly from global surveillance to immediate attack mitigation.", "Monitoring live •": "Live monitoring •", "Clarté visuelle immédiate pour une vigilance continue": "Instant visual insights for constant oversight", "Anatomie d’une attaque": "Anatomy of an attack", "Traduire le signal technique en évidence opérationnelle": "Converting technical signals into operational clarity.", "Après la détection vient le temps de la preuve. J’ai structuré les vues de logs pour révéler les vecteurs d’attaque en temps réel. J’ai remplacé les tableaux denses par une interface hiérarchisée qui rend l’investigation fluide. L’utilisateur identifie la menace et accède immédiatement aux recommandations pour la neutraliser.": "Once a threat is detected, evidence becomes paramount. I engineered the log architecture to expose attack vectors in real-time, transforming dense data into a fluid, hierarchical investigation tool. This enables users to not only identify threats but also act on immediate recommendations for neutralization.", "Vulnerability scan •": "Vulnerability scan •", "Identification des endpoints exposés et scoring de sévérité": "Identification of exposed endpoints and severity scoring", "La défense augmentée": "AI-Powered Defense", "Neutraliser les menaces sophistiquées par l'analyse d'intention": "Neutralizing sophisticated threats with behavioral intent.", "Face aux bots qui imitent l’humain, la détection statique est devenue obsolète. J’ai conçu une interface capable de rendre intelligibles les décisions de l’IA. La visualisation des patterns et des scores en temps réel permet d’automatiser la défense, tout en gardant une supervision humaine sur les attaques les plus complexes.": "As bots increasingly mimic human behavior, static detection is no longer sufficient. I engineered an interface to bring transparency to AI decisions. By visualizing patterns and real-time scoring, the system automates defense while ensuring a human-in-the-loop approach for sophisticated threats.", "AI agent control •": "AI agent control •", "Analyse comportementale et scoring de menace prédictif": "Behavioral analysis and predictive threat scoring", "Bâtir des systèmes robustes est avant tout un effort collectif. Si vous avez des défis complexes à structurer, je serais ravi d'y apporter mon regard et mon expérience.": "Robust systems are born from collaboration. If you’re facing complex challenges that need structuring, I’d welcome the opportunity to share my insights and experience with you.", "Réserver un créneau": "Book a meeting", "johann@galaad.design": "johann@galaad.design", "Paris / Remote": "Paris / Remote", "linkedin.com/in/johann-molimard": "linkedin.com/in/johann-molimard", "© Johann Molimard, Galaad": "© Johann Molimard, Galaad"};
+  function norm(t){return t.replace(/\s+/g,' ').trim();}
+  var typoMap=new Map();(window.__typo?window.__typo.els:[]).forEach(function(it){typoMap.set(it.el,it);});
+  var recs=[];
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_ELEMENT,{acceptNode:function(e){
+    if(/^(SCRIPT|STYLE|SVG|svg)$/.test(e.nodeName))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;}});
+  var e;
+  while((e=w.nextNode())){
+    var it=typoMap.get(e);
+    if(it){recs.push({el:e,it:it,fr:it.segs.slice(),key:norm(it.segs.filter(function(x){return x!==null;}).join(' '))});continue;}
+    var tn=null;[].forEach.call(e.childNodes,function(c){if(!tn&&c.nodeType===3&&c.nodeValue.trim())tn=c;});
+    if(tn)recs.push({el:e,tn:tn,fr:tn.nodeValue,key:norm(tn.nodeValue)});
+  }
+  var frTitle=document.title;
+  function apply(lang){
+    var en=lang==='en';
+    var anc=null,ancTop=0;
+    [50,20,window.innerWidth-20].some(function(x){var e=document.elementFromPoint(x,window.innerHeight*0.3);if(e&&!e.closest('.toc,.toc-open,.langsw-toc,.topnav')){e=e.closest('p,h1,h2,h3,h4,li,figure');if(e){anc=e;ancTop=e.getBoundingClientRect().top;return true}}return false});
+    document.documentElement.lang=en?'en':'fr';
+    recs.forEach(function(r){
+      var v=en&&EN_DICT[r.key];
+      if(r.it){r.it.segs=v?[v]:r.fr.slice();}
+      else{
+        var lead=r.fr.match(/^\s*/)[0],trail=r.fr.match(/\s*$/)[0];
+        r.tn.nodeValue=v?lead+v+trail:r.fr;
+      }
+    });
+    document.querySelectorAll('img[data-en-src]').forEach(function(im){
+      var a=en?im.dataset.enSrc:im.dataset.frSrc;
+      im.onerror=function(){im.onerror=null;im.srcset=im.dataset.frSrcset;im.src=im.dataset.frSrc;};
+      im.srcset=en?im.dataset.enSrcset:im.dataset.frSrcset;im.src=a;im.alt=en?im.dataset.enAlt:im.dataset.frAlt;
+    });
+    var md=document.querySelector('meta[name=description]');
+    if(md){if(!md.dataset.fr)md.dataset.fr=md.content;md.content=en?'Portfolio of Johann Molimard, Lead Product Designer. Product design and complex systems: Knowledge Ecosystem, Chaintrust, DataDome.':md.dataset.fr;}
+    document.title=en?frTitle.replace(/^Johann Molimard \| Lead Product Designer \| Galaad/,'Johann Molimard | Lead Product Designer | Galaad'):frTitle;
+    var sw=document.getElementById('langSw');
+    var sw2=document.getElementById('langSw2'),lb=en?'Switch language (currently English)':'Changer de langue (actuellement français)';
+    if(sw)sw.setAttribute('aria-label',lb);
+    if(sw2)sw2.setAttribute('aria-label',lb);
+    var sw3=document.getElementById('langSw3');if(sw3)sw3.setAttribute('aria-label',lb);
+    try{localStorage.setItem('lang',lang);}catch(_){}
+    if(window.__typo)window.__typo.fix();
+    var keep=function(){if(anc&&document.body.contains(anc)){var d=anc.getBoundingClientRect().top-ancTop;if(Math.abs(d)>1)window.scrollBy({top:d,left:0,behavior:'instant'})}};
+    keep();requestAnimationFrame(keep);
+  }
+  var q=(location.search.match(/[?&]lang=(en|fr)/)||[])[1],saved=null;
+  try{saved=localStorage.getItem('lang');}catch(_){}
+  var start=q||saved||'fr';
+  if(start==='en')apply('en');
+  ['langSw','langSw2','langSw3'].forEach(function(id){
+    document.getElementById(id).addEventListener('click',function(){
+      apply(document.documentElement.lang==='en'?'fr':'en');
+    });
+  });
+})();
+</script>
+</body>
+</html>
