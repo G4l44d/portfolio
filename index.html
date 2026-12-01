@@ -108,7 +108,7 @@ html[lang=fr] .langsw-toc .lg-fr,html[lang=en] .langsw-toc .lg-en{display:block}
 .toc.ready.open{transition:clip-path .75s cubic-bezier(.3,.8,.2,1),visibility 0s}
 .toc.ready.open>*{transition:opacity .3s ease-out var(--d,.28s),transform .5s cubic-bezier(.2,.8,.2,1) var(--d,.28s)}
 .toc>.toc-head{transform:none!important}
-.toc>:nth-child(1){--d:.26s}.toc>:nth-child(2){--d:.3s}.toc>:nth-child(3){--d:.35s}.toc>:nth-child(4){--d:.4s}.toc>:nth-child(5){--d:.45s}.toc>:nth-child(6){--d:.5s}
+.toc>:nth-child(1){--d:.26s}.toc>:nth-child(6){--d:.26s}.toc>:nth-child(5){--d:.32s}.toc>:nth-child(4){--d:.38s}.toc>:nth-child(3){--d:.44s}.toc>:nth-child(2){--d:.5s}
 .toc-head button.x svg{opacity:0;transform:rotate(-90deg) scale(.4)}
 .toc.open .toc-head button.x svg{opacity:1;transform:none}
 .toc.ready .toc-head button.x svg{transition:transform .2s ease-out,opacity .1s ease-out}
@@ -132,7 +132,7 @@ html[lang=fr] .langsw-toc .lg-fr,html[lang=en] .langsw-toc .lg-en{display:block}
 .langsw-in svg{width:16px;height:16px;flex:none;display:block}
 .langsw-in .lg{display:none;font:600 13px/1 var(--sans);letter-spacing:.04em}
 html[lang=fr] .langsw-in .lg-fr,html[lang=en] .langsw-in .lg-en{display:block}
-.toc>.langsw-in{--d:.55s}
+.toc>.langsw-in{--d:.26s}
 /* Menu unique (toutes tailles) : burger en bas a droite, dans la zone du pouce. Le panneau s'ouvre vers le haut, le burger devient croix sur place, le selecteur de langue est a sa gauche */
 .toc-open{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));opacity:1!important;visibility:visible!important}
 .toc-open svg *{transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.4,0,.2,1),opacity .15s ease}
