@@ -57,7 +57,7 @@ html[lang=fr] .langsw .f-en{display:none}html[lang=fr] .langsw .f-fr{display:blo
 .toc.open{display:block}
 .toc-open{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:39;width:64px;height:72px;border:1px solid #ebebeb;border-right:0;background:#fff;border-radius:36px 0 0 36px;box-shadow:0 4px 4px rgba(192,192,196,.2);cursor:pointer;color:var(--navy);display:none;padding:0 0 0 6px}
 .toc-open.show{display:grid;place-items:center}
-.toc-open svg{width:17px;height:11px;stroke:var(--navy);stroke-width:2;stroke-linecap:round}
+.toc-open svg{width:17px;height:12px;stroke:var(--navy);stroke-width:2;stroke-linecap:round}
 .toc button.x{display:block;margin:0 24px 0 auto;height:30px;background:none;border:0;cursor:pointer;color:var(--navy);font:300 30px/30px var(--sans)}
 .toc a{display:block;white-space:nowrap;text-decoration:none;font:500 14px/20px var(--sans);padding:8px 0;color:var(--navy)}
 .toc a.top{font:700 20px/24px var(--sans);padding:0}
@@ -145,22 +145,22 @@ html[lang=fr] .langsw-in .lg-fr,html[lang=en] .langsw-in .lg-en{display:block}
 @supports (transition-timing-function:linear(0,1)){.toc-open svg *{transition:transform .6s linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51.4%,0.974 53.8%,0.975 55.1%,0.986 61.1%,0.997 65.7%,1.003 69.9%,1.005 74.7%,1.002 84.6%,1),opacity .15s ease}}
 /* Effet verre depouille façon menu Apple (Liquid Glass) : fond translucide, flou, reflet */
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
-.toc{background:linear-gradient(160deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.44) 100%);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:0 4px 8px rgba(192,192,196,.35)}
+.toc{background:linear-gradient(160deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.44) 100%);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:inset 0 0 0 .5px rgba(60,60,67,.22),0 4px 8px rgba(192,192,196,.35)}
 .toc-open,.langsw-toc{background:linear-gradient(160deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,.28) 100%);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);border-color:rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(0,0,0,.07),0 4px 8px rgba(192,192,196,.35)}
 .toc-open{border:0;background:linear-gradient(160deg,rgba(250,254,255,.64) 0%,rgba(250,254,255,.54) 100%);-webkit-backdrop-filter:blur(16px) saturate(2);backdrop-filter:blur(16px) saturate(2);box-shadow:0 2px 8px rgba(0,0,0,.14)}
 .toc-open svg{transition:stroke .25s ease}
 .langsw-toc{background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
 }
 .toc-open svg{grid-area:1/1}
-.toc-open .xi{width:20px;height:20px;opacity:0;transform:rotate(-90deg) scale(.4);transition:opacity .15s ease,transform .3s cubic-bezier(.2,.8,.2,1),stroke .25s ease}
+.toc-open .xi{width:14px;height:14px;opacity:0;transform:rotate(-90deg) scale(.4);transition:opacity .15s ease,transform .3s cubic-bezier(.2,.8,.2,1),stroke .25s ease}
 .toc-open .bi{transition:opacity .15s ease,transform .3s cubic-bezier(.2,.8,.2,1),stroke .25s ease}
 .toc-open.is-open .bi{opacity:0;transform:rotate(90deg) scale(.4)}
 .toc-open.is-open .xi{opacity:1;transform:none}
 .toc a,.toc .langsw-in{transition:color .25s ease,background-color .25s ease}
 /* Verre adaptatif : sur zone sombre, panneau et bouton passent en bleu fonce, texte blanc (comme Safari) */
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
-.toc.glass-dk{background:linear-gradient(175deg,rgba(70,110,145,.5) 0%,rgba(50,90,125,.54) 100%);-webkit-backdrop-filter:blur(26px) saturate(1.15);backdrop-filter:blur(26px) saturate(1.15);box-shadow:inset 0 0 0 .5px rgba(190,235,255,.5),inset 0 1px .5px rgba(200,240,255,.4),0 4px 8px rgba(0,0,0,.18)}
-.toc-open.glass-dk{background:rgba(60,105,140,.45);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:inset 0 0 0 .5px rgba(190,235,255,.5),inset 0 1px .5px rgba(200,240,255,.4),0 2px 8px rgba(0,0,0,.25)}
+.toc.glass-dk{background:linear-gradient(175deg,rgba(70,110,145,.5) 0%,rgba(50,90,125,.54) 100%);-webkit-backdrop-filter:blur(26px) saturate(1.15);backdrop-filter:blur(26px) saturate(1.15);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.4),inset 0 1px 2px rgba(255,255,255,.28),0 4px 8px rgba(0,0,0,.18)}
+.toc-open.glass-dk{background:rgba(60,105,140,.45);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.4),inset 0 1px 2px rgba(255,255,255,.28),0 2px 8px rgba(0,0,0,.25)}
 }
 .toc.glass-dk a,.toc.glass-dk .langsw-in{color:#fff}
 .toc.glass-dk .grp{border-top-color:rgba(255,255,255,.22)}
@@ -302,7 +302,7 @@ section.block{padding-top:var(--sp)}
   <button class="langsw" id="langSw" type="button" aria-label="Changer de langue / Switch language"><img class="f-en" src="assets/flag-en.svg" width="30" height="24" alt=""><img class="f-fr" src="assets/flag-fr.svg" width="30" height="24" alt=""></button>
 </nav>
 
-<button class="toc-open show" id="tocOpen" aria-label="Ouvrir le sommaire"><svg class="bi" viewBox="0 0 17 11" fill="none"><path class="b1" d="M1 1h15"/><path class="b2" d="M1 5.5h15"/><path class="b3" d="M1 10h15"/></svg><svg class="xi" viewBox="3 3 16 16" fill="none" aria-hidden="true"><path d="M4 4l14 14M18 4L4 18"/></svg></button>
+<button class="toc-open show" id="tocOpen" aria-label="Ouvrir le sommaire"><svg class="bi" viewBox="0 0 17 12" fill="none"><path class="b1" d="M1 1h15"/><path class="b2" d="M1 6h15"/><path class="b3" d="M1 11h10"/></svg><svg class="xi" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
 <aside class="toc" id="toc" aria-label="Sommaire">
   <div class="toc-head">
     <button class="x" id="tocClose" aria-label="Fermer le sommaire"><svg viewBox="3 3 16 16" fill="none" aria-hidden="true"><path d="M4 4l14 14M18 4L4 18"/></svg></button>
