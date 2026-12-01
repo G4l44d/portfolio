@@ -87,7 +87,7 @@ html[lang=fr] .langsw-toc .o-fr,html[lang=en] .langsw-toc .o-en{background:rgba(
 /* Sommaire : cotes communes à toutes les tailles */
 .toc{border:0;box-shadow:inset 0 0 0 1px #ebebeb,0 4px 8px rgba(192,192,196,.35);border-radius:28px;padding:24px 16px 24px 16px;top:68px;right:16px;transform:none;max-height:calc(100dvh - 84px);width:min(300px,calc(100vw - 32px))}
 .toc-head{height:0;margin:0}
-.toc-head button.x{position:absolute;top:28px;right:16px;width:16px;height:16px;margin:0;padding:0;border:0;background:none}
+.toc-head button.x{z-index:2;position:absolute;top:28px;right:16px;width:16px;height:16px;margin:0;padding:0;border:0;background:none}
 .toc-head button.x::before{content:"";position:absolute;inset:-12px}
 .toc-head button.x svg{width:16px;height:16px;display:block}
 .toc a.top:first-of-type{margin-top:0}
@@ -100,17 +100,40 @@ html[lang=fr] .langsw-toc .o-fr,html[lang=en] .langsw-toc .o-en{background:rgba(
 .langsw-toc{position:fixed;z-index:41;top:20px;right:32px;width:128px;box-sizing:border-box;align-items:center;gap:4px;margin:0;padding:3px;border:1px solid #e9ebee;border-radius:20px;background:#fff;box-shadow:0 4px 8px rgba(192,192,196,.35)}
 .langsw-toc span{flex:1;height:32px;padding:0;gap:0;justify-content:center;border-radius:16px;font-size:0;line-height:0}
 .langsw-toc img{transform:translateY(2px)}
-/* Animation ouverture / fermeture */
-.toc,.langsw-toc{display:block;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:top right}
-.langsw-toc{display:flex}
-.toc.open,.toc.open ~ .langsw-toc{opacity:1;visibility:visible;transform:none}
-.toc.ready,.toc.ready ~ .langsw-toc{transition:opacity .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s linear .22s}
-.toc.ready.open,.toc.ready.open ~ .langsw-toc{transition:opacity .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s}
-.toc-open{display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .15s ease,visibility 0s linear .15s}
-.toc-open.show{opacity:1;visibility:visible;transition:opacity .2s ease .12s,visibility 0s}
-@media (prefers-reduced-motion:reduce){.toc,.langsw-toc,.toc-open{transition:none!important}}
+/* Animation : le panneau naît du rond du burger et s'étire jusqu'à sa forme */
+.toc{display:block;visibility:hidden;clip-path:inset(-52px 0 calc(100% + 4px) calc(100% - 48px) round 24px);will-change:clip-path}
+.toc>*{opacity:0;transform:translate3d(0,10px,0)}
+.toc.open{visibility:visible;clip-path:inset(-16px -16px -16px -16px round 44px)}
+.toc.open>*{opacity:1;transform:translate3d(0,0,0)}
+.toc.ready{transition:clip-path .4s cubic-bezier(.55,0,.8,.4),visibility 0s linear .4s}
+.toc.ready>*{transition:opacity .12s ease-out,transform .2s ease-out}
+.toc.ready.open{transition:clip-path .75s cubic-bezier(.3,.8,.2,1),visibility 0s}
+.toc.ready.open>*{transition:opacity .3s ease-out var(--d,.28s),transform .5s cubic-bezier(.2,.8,.2,1) var(--d,.28s)}
+.toc>.toc-head{transform:none!important}
+.toc>:nth-child(1){--d:.26s}.toc>:nth-child(2){--d:.3s}.toc>:nth-child(3){--d:.35s}.toc>:nth-child(4){--d:.4s}.toc>:nth-child(5){--d:.45s}.toc>:nth-child(6){--d:.5s}
+.toc-head button.x svg{opacity:0;transform:rotate(-90deg) scale(.4)}
+.toc.open .toc-head button.x svg{opacity:1;transform:none}
+.toc.ready .toc-head button.x svg{transition:transform .2s ease-out,opacity .1s ease-out}
+.toc.ready.open .toc-head button.x svg{transition:transform .5s cubic-bezier(.34,1.56,.64,1) .42s,opacity .2s ease-out .42s}
+@supports (transition-timing-function:linear(0,1)){
+  .toc.ready.open>*{transition:opacity .3s ease-out var(--d,.28s),transform .8s linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51.4%,0.974 53.8%,0.975 55.1%,0.986 61.1%,0.997 65.7%,1.003 69.9%,1.005 74.7%,1.002 84.6%,1) var(--d,.28s)}
+  .toc.ready.open ~ .langsw-toc{transition:opacity .25s ease-out .28s,transform .9s linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51.4%,0.974 53.8%,0.975 55.1%,0.986 61.1%,0.997 65.7%,1.003 69.9%,1.005 74.7%,1.002 84.6%,1) .28s,visibility 0s}
+  .toc.ready.open .toc-head button.x svg{transition:transform .8s linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51.4%,0.974 53.8%,0.975 55.1%,0.986 61.1%,0.997 65.7%,1.003 69.9%,1.005 74.7%,1.002 84.6%,1) .42s,opacity .2s ease-out .42s}
+}
+.langsw-toc{display:flex;opacity:0;visibility:hidden;transform:translate3d(0,-12px,0) scale(.92);transform-origin:top left;will-change:transform,opacity}
+.toc.open ~ .langsw-toc{opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1)}
+.toc.ready ~ .langsw-toc{transition:opacity .15s ease-out,transform .2s ease-out,visibility 0s linear .2s}
+.toc.ready.open ~ .langsw-toc{transition:opacity .25s ease-out .28s,transform .55s cubic-bezier(.34,1.56,.64,1) .28s,visibility 0s}
+.toc-open{display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .12s ease .3s,visibility 0s linear .42s}
+.toc-open.show{opacity:1;visibility:visible;transition:opacity .15s ease .38s,visibility 0s linear .38s}
+@media (prefers-reduced-motion:reduce){.toc-head button.x svg{transform:none!important;opacity:1!important;transition:none!important}.toc>*{transform:none!important}.toc{clip-path:none!important;opacity:0;transition:opacity .2s ease,visibility 0s linear .2s!important}.toc.open{opacity:1;transition:opacity .2s ease,visibility 0s!important}.toc>*{opacity:1!important;transition:none!important}.langsw-toc,.toc-open{transition-duration:.15s!important;transition-delay:0s!important}}
 @media (min-width:901px){.toc-open{top:42px}.langsw-toc{top:46px}.toc{top:94px;max-height:calc(100dvh - 110px)}}
 @media (min-width:1101px){:root{--tw:248px}.toc{width:248px}}
+/* Effet verre depouille façon menu Apple (Liquid Glass) : fond translucide, flou, reflet */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+.toc{background:radial-gradient(130% 55% at 15% 0%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 65%),linear-gradient(160deg,rgba(236,243,248,.72) 0%,rgba(196,214,226,.5) 100%);-webkit-backdrop-filter:blur(28px) saturate(1.9);backdrop-filter:blur(28px) saturate(1.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 2px 0 #fff,inset 0 -1px 0 rgba(0,54,77,.07),0 4px 8px rgba(192,192,196,.35)}
+.toc-open,.langsw-toc{background:radial-gradient(140% 90% at 20% 0%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 70%),linear-gradient(160deg,rgba(236,243,248,.78) 0%,rgba(196,214,226,.55) 100%);-webkit-backdrop-filter:blur(30px) saturate(1.9);backdrop-filter:blur(30px) saturate(1.9);border-color:rgba(255,255,255,.85);box-shadow:inset 0 2px 0 #fff,inset 0 -1px 0 rgba(0,54,77,.07),0 4px 8px rgba(192,192,196,.35)}
+}
 
 /* Figures with graceful fallback */
 figure.shot{position:relative}
