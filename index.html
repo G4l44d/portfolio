@@ -126,6 +126,8 @@ html[lang=fr] .langsw-toc .lg-fr,html[lang=en] .langsw-toc .lg-en{display:block}
 .toc-open.show{opacity:1;visibility:visible;transition:opacity .15s ease .38s,visibility 0s linear .38s}
 @media (prefers-reduced-motion:reduce){.toc-head button.x svg{transform:none!important;opacity:1!important;transition:none!important}.toc>*{transform:none!important}.toc{clip-path:none!important;opacity:0;transition:opacity .2s ease,visibility 0s linear .2s!important}.toc.open{opacity:1;transition:opacity .2s ease,visibility 0s!important}.toc>*{opacity:1!important;transition:none!important}.langsw-toc,.toc-open{transition-duration:.15s!important;transition-delay:0s!important}}
 @media (min-width:1101px){:root{--tw:248px}.toc{width:248px}}
+/* iPhone : burger aligne sur le bord droit du bouton onglets de Safari (34px du bord) */
+@media (max-width:600px){:root{--tw:min(300px,calc(100vw - 68px))}.toc-open{right:34px}.toc{right:34px}}
 .langsw-in{display:none;position:absolute;right:16px;bottom:20px;height:32px;min-width:64px;justify-content:center;box-sizing:border-box;align-items:center;gap:6px;margin:0;padding:0 12px;border:0;border-radius:16px;background:rgba(120,120,128,.12);color:var(--navy);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .langsw-in svg{width:16px;height:16px;flex:none;display:block}
 .langsw-in .lg{display:none;font:600 13px/1 var(--sans);letter-spacing:.04em}
@@ -238,7 +240,7 @@ section.block{padding:80px 0 0}
   .contact .ct-list{grid-column:2;grid-row:2;align-self:center}
 }
 @media (max-width:900px){.contact .panel{grid-template-columns:1fr;padding:48px 24px;gap:40px}.contact .lead{margin-top:32px}}
-footer{padding:24px 0 calc(32px + env(safe-area-inset-bottom,0px));text-align:center;font-size:14px;line-height:16px;opacity:.6}
+footer{padding:24px 0 48px;text-align:center;font-size:14px;opacity:.6}
 
 /* Responsive */
 html,body{overflow-x:clip}
