@@ -292,6 +292,20 @@ section.block{padding-top:var(--sp)}
 @media (max-width:400px){.legend{padding:8px 12px;letter-spacing:0}.legend i{letter-spacing:0}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.who{display:none}
+@media (max-width:900px){
+  #approche{display:flex;flex-direction:column;padding-top:32px;padding-bottom:var(--sp);border-bottom:1px solid var(--line)}
+  #approche>.cols{display:contents}
+  #approche .side{order:1;padding-top:0}
+  #approche>.h-l{order:2;margin:48px 0 24px}
+  #approche .l{order:3}
+  .id{display:flex;align-items:center;justify-content:center;gap:16px}
+  .id .avatar{width:96px;height:96px;flex:none}
+  .who{display:block;text-align:left}
+  .who b{display:block;font:500 24px/32px var(--serif)}
+  .who span{display:block;margin-top:4px;font:700 12px/16px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+}
+@media (max-width:359px){.id .avatar{width:80px;height:80px}.who b{font-size:20px}.who span{letter-spacing:.04em}}
 </style>
 </head>
 <body>
@@ -353,7 +367,10 @@ section.block{padding-top:var(--sp)}
         <div><h3>Évolution</h3><p>Le design n'est jamais figé. Mon approche est ancrée dans le réel : confronter nos hypothèses aux utilisateurs, observer les frictions et ajuster le tir. On ne cherche pas la perfection théorique du premier coup, mais une progression constante basée sur les retours d’expérience et les données d’usage.</p></div>
       </div>
       <div class="side">
-        <div class="avatar" id="avatar"><img src="assets/avatar.webp" width="400" height="400" alt="Portrait de Johann Molimard" onerror="document.getElementById('avatar').classList.add('missing');this.remove()"></div>
+        <div class="id">
+          <div class="avatar" id="avatar"><img src="assets/avatar.webp" width="400" height="400" alt="Portrait de Johann Molimard" onerror="document.getElementById('avatar').classList.add('missing');this.remove()"></div>
+          <p class="who" aria-hidden="true"><b>Johann Molimard</b><span>Lead Product Designer</span></p>
+        </div>
         <div>
           <div class="eyebrow">Domaines d'impact</div>
           <div class="tags"><span>Design Ops</span><span>Product Strategy</span><span>Discovery</span><span>Product Design</span><span>Team Leadership</span></div>
