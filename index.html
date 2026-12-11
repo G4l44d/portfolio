@@ -793,10 +793,15 @@ section.block{padding-top:var(--sp)}
     if(tn)recs.push({el:e,tn:tn,fr:tn.nodeValue,key:norm(tn.nodeValue)});
   }
   var frTitle=document.title;
+  // Le bloc de texte qu'on est en train de lire, pour rester au même endroit en changeant de langue.
+  function repere(){
+    var y=window.innerHeight*0.3;
+    return blocs().filter(function(e){var r=e.getBoundingClientRect();return r.height&&r.bottom>y&&!e.closest('.toc,.topnav');})[0]||null;
+  }
+  function blocs(){return [].slice.call(document.querySelectorAll('p,h1,h2,h3,h4,li,figure'));}
   function apply(lang){
     var en=lang==='en';
-    var anc=null,ancTop=0;
-    [50,20,window.innerWidth-20].some(function(x){var e=document.elementFromPoint(x,window.innerHeight*0.3);if(e&&!e.closest('.toc,.toc-open,.langsw-toc,.topnav')){e=e.closest('p,h1,h2,h3,h4,li,figure');if(e){anc=e;ancTop=e.getBoundingClientRect().top;return true}}return false});
+    var anc=repere(),ancTop=anc?anc.getBoundingClientRect().top:0;
     document.documentElement.lang=en?'en':'fr';
     recs.forEach(function(r){
       var v=en&&EN_DICT[r.key];
@@ -827,9 +832,21 @@ section.block{padding-top:var(--sp)}
   if(location.hostname.indexOf('en.')===0||/[?&]lang=en/.test(location.search))apply('en');
   ['langSw','langSw2','langSw3'].forEach(function(id){
     document.getElementById(id).addEventListener('click',function(){
-      apply(document.documentElement.lang==='en'?'fr':'en');
+      var autre=document.documentElement.lang==='en'?'fr':'en';
+      // Hors de fr./en.galaad.design (fichier ouvert en local), on traduit sur place.
+      if(!/^(fr|en)\./.test(location.hostname)){apply(autre);return;}
+      var url='https://'+autre+location.hostname.slice(2)+'/',el=window.scrollY>40&&repere();
+      if(el)url+='#at='+blocs().indexOf(el)+','+Math.round(el.getBoundingClientRect().top);
+      location.assign(url);
     });
   });
+  // Arrivée depuis l'autre langue : revenir au même bloc, puis nettoyer l'adresse.
+  var at=location.hash.match(/^#at=(\d+),(-?\d+)$/);
+  if(at){
+    history.replaceState(null,'',location.pathname+location.search);
+    var retour=function(){var el=blocs()[+at[1]];if(el)window.scrollBy({top:el.getBoundingClientRect().top-at[2],behavior:'instant'});};
+    retour();window.addEventListener('load',retour);
+  }
 })();
 </script>
 </body>
