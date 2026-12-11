@@ -819,15 +819,12 @@ section.block{padding-top:var(--sp)}
     if(sw)sw.setAttribute('aria-label',lb);
     if(sw2)sw2.setAttribute('aria-label',lb);
     var sw3=document.getElementById('langSw3');if(sw3)sw3.setAttribute('aria-label',lb);
-    try{localStorage.setItem('lang',lang);}catch(_){}
     if(window.__typo)window.__typo.fix();
     var keep=function(){if(anc&&document.body.contains(anc)){var d=anc.getBoundingClientRect().top-ancTop;if(Math.abs(d)>1)window.scrollBy({top:d,left:0,behavior:'instant'})}};
     keep();requestAnimationFrame(keep);
   }
-  var q=(location.search.match(/[?&]lang=(en|fr)/)||[])[1],saved=null;
-  try{saved=localStorage.getItem('lang');}catch(_){}
-  var start=q||saved||'fr';
-  if(start==='en')apply('en');
+  // L'adresse décide de la langue : en.galaad.design (relayé par un Worker Cloudflare) ou ?lang=en en anglais, sinon français.
+  if(location.hostname.indexOf('en.')===0||/[?&]lang=en/.test(location.search))apply('en');
   ['langSw','langSw2','langSw3'].forEach(function(id){
     document.getElementById(id).addEventListener('click',function(){
       apply(document.documentElement.lang==='en'?'fr':'en');
